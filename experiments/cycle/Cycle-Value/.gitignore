@@ -1,0 +1,8 @@
+__pycache__/
+/inputs/relay.csv
+/results/additional.csv
+/results/fields.csv
+/results/history.csv
+/results/matrices.csv
+/results/residual_runs.csv
+/results/selected.csv

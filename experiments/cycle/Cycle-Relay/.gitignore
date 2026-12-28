@@ -1,0 +1,5 @@
+__pycache__/
+/results/chains.csv
+/results/fact_runs.csv
+/results/lineage.csv
+/results/native_runs.csv

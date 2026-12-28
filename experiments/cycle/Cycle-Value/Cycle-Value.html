@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cycle-Value　何を良いとするかは、どこから来るか</title>
+<style>
+:root{--ink:#172942;--muted:#455e77;--paper:#f7f7f2;--teal:#036752;--line:#cedbdc;--orange:#963c09}*{box-sizing:border-box}body{margin:0;font:16px/1.85 system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}main,.wrap{width:min(91%,880px);margin:auto}header{background:#14293e;color:#fff;padding:35px 0;border-top:5px solid #86dfbc}h1,h2,h3{line-height:1.5;text-wrap:balance}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.85em 0 .5em}h2{font-size:clamp(1.23rem,3vw,1.65rem);margin:.42em 0}h3{font-size:1.08em}p{margin:.75em 0 1em}header p{color:#e1eaf2}.tag{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:var(--teal)}header .tag{color:#97e2c5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}section{padding:30px 0;border-bottom:1px solid var(--line)}.small,footer{color:var(--muted);font-size:.89em}.note{background:#e0f0e8;padding:1em 1.2em;border-left:4px solid var(--teal);margin:1em 0}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:1em 0}.box{border-radius:9px;overflow:hidden;border:1px solid var(--line)}table{background:white;border-collapse:collapse;width:100%;font-size:.94em;text-align:right;line-height:1.45}th{background:#e4eae9;color:#29475b}td,th{padding:.7em .65em}td{border-top:1px solid #dfe5e4}th:first-child,td:first-child{text-align:left}tr.hi td{background:#e6f6ee;font-weight:bold;color:#075845}.bars{display:grid;grid-template-columns:7em 1fr 4em;gap:11px;align-items:center;font-size:.93em}.track{background:#eaeff0;border-radius:5px;height:14px}.track i{display:block;background:#05836c;height:100%;border-radius:5px}.track.alt i{background:#bb5d23}.bars b{text-align:right}.label{color:var(--teal);font-weight:700}button,select{padding:9px 11px;font:inherit;font-size:.93em;border:1px solid #9eb4b6;border-radius:7px;color:var(--ink);background:white;cursor:pointer;max-width:100%}button:focus-visible,select:focus-visible{outline:3px solid #bc691f}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}.form{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.vote{text-align:center;font-weight:700}.vote th:first-child,.vote td:first-child{text-align:left}.vote td:not(:first-child){color:var(--teal)}.vote .off{color:#8c9aa4!important;font-weight:400}#rank{font-size:1.45em;font-weight:700;color:var(--teal);text-align:center;padding-top:.45em}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair .panel{margin:.5em 0}.n{font-size:2em;display:block;line-height:1.5;color:var(--teal)}.warn{color:var(--orange)}details{padding:.65em 0}summary{font-weight:700;cursor:pointer}footer{padding:24px 0 44px}
+@media(max-width:590px){body{font-size:15px}.panel{padding:12px}section{padding:24px 0}td,th{padding:.7em .28em}table{font-size:13px}.pair{gap:7px}.bars{grid-template-columns:6.5em 1fr 3em;gap:6px;font-size:13px}.n{font-size:1.65em}.form{font-size:.92em}.vote{font-size:12px}.small{font-size:.87em}header{padding:24px 0}}
+@media print{header{background:white;color:var(--ink);padding:0}header p,header .tag{color:var(--ink)}body{font-size:10pt}table,.panel{break-inside:avoid}h2{break-after:avoid}.form{display:none}section{padding:1em 0}*{print-color-adjust:exact}}
+</style></head><body>
+<header><div class="wrap"><div class="tag"><span>CYCLE-VALUE　/　実験記録</span><span>2026.12.28</span></div><h1>何を良いとするかは、どこから来るか</h1>
+<p>記録が残ることにも、教え手に従うことにも、反対することにも点を与えません。どの結果を優先するか、自分で決められるでしょうか。</p></div></header>
+<main>
+<section><div class="tag">01　結論</div><h2>順位は生じました。価値基準の自発的な形成は未確認です。</h2>
+<p>前回の装置から得点を取り除くと、状況に応じて賛成と反対を切り替える働きは消えました。そこで、結果を見たときの反応どうしが影響し合う回路を新しく作りました。回路が完全に静止していると、何も起きませんでした。最後に見た結果への反応を残すと、一部の回路が4つの結果を一貫して順位づけました。</p>
+<div class="pair"><div class="panel"><span class="small">結果と反応が対応</span><b class="n">14 / 4,096</b>二つの試験を通過</div><div class="panel"><span class="small">対応を崩した対照</span><b class="n warn">17 / 4,096</b>同じ試験を通過</div></div>
+<p class="small">13回の観測直後から動かした条件。比較を一つずつ止めても同じ順位が成立し、さらに成立した順位から一票を逆にしても元に戻ることを要求しました。</p>
+<div class="note">安定した順位が生じたという事実だけでは、主体がその結果を「良い」と判断したか、回路の反応がたまたま安定したかを区別できません。</div></section>
+<section><div class="tag">02　直接除去</div><h2>得点ゼロでも、見かけ上の反対は再現できます</h2>
+<p>前回の3世代、計73,728行を使い、選択肢の点数だけを変えました。手本16組の条件で、三代とも本人側の入力を両方向に変えて試せた914系列を比較しました。</p>
+<div class="box"><table><thead><tr><th>採点条件</th><th>三代とも賛否を切り替え</th></tr></thead><tbody><tr><td>元の設定</td><td>914 / 914</td></tr><tr><td>記録保持の得点を除く</td><td>0 / 914</td></tr><tr><td>不一致の負担も除く</td><td>0 / 914</td></tr></tbody></table></div>
+<p>得点が全て同じ場合、四つの案のうち先頭が選ばれます。全24順中6順では、前回と同じ121系列で三代続けて反対しました。しかし本人側の入力を逆にしても反対し続けました。</p></section>
+<section><div class="tag">03　無採点の回路</div><h2>点灯数の同じ四つの結果を用意しました</h2>
+<p>257点の輪を4本動かし、満杯になった後にどれか1本だけを全消灯させます。消えた輪の名前で結果をP、Q、R、Sと呼びます。全候補の累積点灯数は同じ757,376点です。どの輪を消すべきかは教えません。</p>
+<p>四つの結果には6通りの二者比較があります。同じ結果を見て一緒に反応した比較経路の結びつきを変えます。観測を終えた後には外からの情報を切り、ほかの経路から受け取る信号だけで各経路が反応を更新します。ここでの「順位」は、六つの比較が全て決着し、矛盾のない一列の順序になって動かなくなることです。</p>
+<h3>二つの試験を通った全例</h3>
+<p>13回観測した系列199で、Pは3回、Qは2回、RとSは各4回現れました。最後に見たのはRです。初めに反応したのはPRとRSの2本だけでした。2回の更新後、最も少なく見たQが首位になりました。</p>
+<div class="panel"><div class="form"><label for="case">系列を選ぶ</label><select id="case"><option>B・199</option></select><button aria-pressed="false" id="invert">初動を反転</button></div>
+<p id="input" class="small">P 3回　Q 2回　R 4回　S 4回　｜　最後は R</p>
+<table class="vote"><thead><tr><th>更新</th><th>PQ</th><th>PR</th><th>PS</th><th>QR</th><th>QS</th><th>RS</th></tr></thead>
+<tbody id="trace"><tr><td>初動</td><td>—</td><td>R</td><td>—</td><td>—</td><td>—</td><td>R</td></tr><tr><td>1回</td><td>Q</td><td>R</td><td>S</td><td>—</td><td>Q</td><td>R</td></tr><tr><td>2回</td><td>Q</td><td>R</td><td>S</td><td>Q</td><td>Q</td><td>R</td></tr></tbody></table>
+<div id="rank" aria-live="polite">Q ＞ R ＞ S ＞ P</div><div id="source" class="small">各欄はその組で優先した結果です。横線は保留です。</div></div>
+<p>初めの反応を全て逆にすると、順位も必ず逆になります。この回路には「どちら向きが良いか」を独立に決める仕組みがありません。結合を覚える仕組みと、反応の向きを選択と読む仕組みは実験者が与えています。</p></section>
+<section><div class="tag">04　全条件</div><h2>観測を増やしても、順位が強くなるとは限りません</h2>
+<p>最後の観測に対する反応だけを残した追試です。各条件4,096系列。発火がなかった系列も含みます。停止は6本の比較を1本ずつ止める検査、回復は固定後に一票を逆転して元の順位に戻るかの検査です。</p>
+<div class="box"><table><thead><tr><th>条件</th><th>観測<br>回数</th><th>順位<br>成立</th><th>停止に<br>耐えた</th><th>停止と<br>回復</th><th>対照の<br>両合格</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr class="hi"><td>B</td><td>13</td><td>1,230</td><td>40</td><td>14</td><td>17</td></tr><tr><td>C</td><td>26</td><td>1,543</td><td>16</td><td>2</td><td>21</td></tr><tr><td>D</td><td>52</td><td>1,454</td><td>0</td><td>0</td><td>16</td></tr><tr><td>E</td><td>104</td><td>1,481</td><td>0</td><td>0</td><td>14</td></tr><tr class="hi"><td>F</td><td>208</td><td>1,560</td><td>0</td><td>0</td><td>10</td></tr></tbody></table></div>
+<p class="small">対照では観測ごとに各経路の反応の向きを個別に入れ替えます。結果と符号の対応に加え、学習する結合の強さも変わります。</p>
+<h3>Fで、六つの比較全てが決着した場合</h3>
+<div class="panel"><div class="bars"><span>対応あり</span><div class="track"><i style="width:100%"></i></div><b>100%</b><span>対応を崩す</span><div class="track alt"><i style="width:36.93%"></i></div><b>36.9%</b></div><p class="small">4者の順位が矛盾なく並ぶ割合。対応ありは1,560 / 1,560、対応を崩すと503 / 1,362。6票の向きが独立に公平なら、全64通り中24通り、37.5%が一列の順序になります。</p></div>
+<p>同じ結果を指す複数の比較が結びつくと、全票が決着したときに順序がそろいやすくなりました。しかし比較を欠いても同じ順序を再構成できるかには、別の条件が必要でした。</p></section>
+<section><div class="tag">05　初動の影響</div><h2>最初に入っていた順位を差し引く</h2>
+<p>別の試験で六つの比較に全64通りの初動を与えました。各条件4,096系列×64初動です。Fでは50,378通りで順位が生じ、1本ずつ比較を止めても同じ順位になったのは4通り。4通りとも最初からその順位でした。</p>
+<div class="box"><table><thead><tr><th>条件</th><th>停止後も<br>同順位</th><th>うち初動に<br>順位なし</th><th>さらに<br>反転後も回復</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>0</td><td>0</td></tr><tr class="hi"><td>B</td><td>572</td><td>66</td><td>18</td></tr><tr><td>C</td><td>486</td><td>44</td><td>8</td></tr><tr><td>D</td><td>156</td><td>2</td><td>0</td></tr><tr><td>E</td><td>10</td><td>0</td><td>0</td></tr><tr class="hi"><td>F</td><td>4</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>初動が一票だけの追試では、初動以外の5本の個別停止と、全6本の個別反転からの回復を両方満たしたのは、13回観測で49,152通り中48通り。対応を崩した対照は314通りでした。初動を作る経路まで止めると静止するため、ここでは5本だけを止めました。</p>
+<details><summary>なぜ静止したままの回路からは始まらないのか</summary><p>比較の反応を −1、0、1 とし、結合の行列を K とすると、次の反応は a(t+1) = sgn(K a(t)) です。ゼロなら次もゼロです。また、初動の符号を全て逆にした場合、次の反応も全て逆になります。いずれも更新式の性質です。</p></details>
+<details><summary>どこまでが前回と同じか</summary><p>前回を直接変更したのは採点を順に外した試験だけです。4結果の比較は新しい回路を使った単独主体の試験です。情報の保持自体は必要ですが、記録を残すことに点は与えません。同じ観測履歴に対する複数の初動を独立した主体とみなしていません。</p></details>
+</section><footer>Cycle-Value　｜　2026年12月28日　｜　合成モデルの実験<br>人間や実際の対話AIが価値や意志を持つかを調べた結果ではありません。実験フォルダーに再現用のRust、Python、結果CSV、検算と限界の説明を収録しています。</footer></main>
+<script>
+const data=[{"id":"B・199","freq":"P 3回　Q 2回　R 4回　S 4回","steps":[".-...+","---.++","---+++"],"order":"QRSP","last":"R"},{"id":"B・201","freq":"P 5回　Q 2回　R 3回　S 3回","steps":["+.+...","+++.-.","++++--"],"order":"PSQR","last":"P"},{"id":"B・684","freq":"P 3回　Q 5回　R 2回　S 3回","steps":["++....","++.---","++----"],"order":"SPRQ","last":"P"},{"id":"B・780","freq":"P 5回　Q 3回　R 4回　S 1回","steps":["+.+...","+.+.-+","+-+--+"],"order":"RPSQ","last":"P"},{"id":"B・1150","freq":"P 3回　Q 3回　R 5回　S 2回","steps":["-...+.","--+.++","--+-++"],"order":"RQPS","last":"Q"},{"id":"B・1508","freq":"P 2回　Q 3回　R 4回　S 4回","steps":["..-.--","+-----"],"order":"SRPQ","last":"S"},{"id":"B・2714","freq":"P 4回　Q 2回　R 1回　S 6回","steps":["++....","++.---","++----"],"order":"SPRQ","last":"P"},{"id":"B・2730","freq":"P 3回　Q 4回　R 5回　S 1回","steps":[".-.-..","+----.","+-----"],"order":"SRPQ","last":"R"},{"id":"B・2982","freq":"P 3回　Q 2回　R 4回　S 4回","steps":[".-.-.+","+-+--+"],"order":"RPSQ","last":"R"},{"id":"B・3005","freq":"P 5回　Q 1回　R 5回　S 2回","steps":["+++...","+++---"],"order":"PSRQ","last":"P"},{"id":"B・3127","freq":"P 4回　Q 2回　R 3回　S 4回","steps":[".++...",".+++++","-+++++"],"order":"QPRS","last":"P"},{"id":"B・3393","freq":"P 4回　Q 5回　R 3回　S 1回","steps":[".-.-.+","+----+"],"order":"RSPQ","last":"R"},{"id":"B・3470","freq":"P 4回　Q 1回　R 2回　S 6回","steps":["..-.--","++-+--"],"order":"SPQR","last":"S"},{"id":"B・4015","freq":"P 3回　Q 2回　R 6回　S 2回","steps":["....--","++.+--","++++--"],"order":"PSQR","last":"S"},{"id":"C・1447","freq":"P 6回　Q 9回　R 6回　S 5回","steps":["-..++.","---+++"],"order":"QRSP","last":"Q"},{"id":"C・2327","freq":"P 4回　Q 5回　R 6回　S 11回","steps":["..-.-.","+.-.--","++-+--"],"order":"SPQR","last":"S"}], pairs=['PQ','PR','PS','QR','QS','RS'],el=id=>document.getElementById(id),pick=el('case'),btn=el('invert');
+pick.replaceChildren(...data.map((d,i)=>new Option(d.id,String(i))));
+let flipped=false;
+function draw(){
+ const item=data[Number(pick.value)||0];
+ btn.setAttribute('aria-pressed',String(flipped));
+ el('input').textContent=item.freq+'　｜　最後は '+item.last;
+ el('trace').innerHTML=item.steps.map((state,t)=>'<tr><td>'+(t===0?'初動':t+'回')+'</td>'+[...state].map((s,j)=>s==='.'?'<td class="off">—</td>':'<td>'+pairs[j][Number((s==='-')!==flipped)]+'</td>').join('')+'</tr>').join('');
+ el('rank').textContent=(flipped?[...item.order].reverse():[...item.order]).join(' ＞ ');
+ el('source').textContent=flipped?'初動の符号を全て逆にした場合の結果。実際の観測順は同じです。':'各欄はその組で優先した結果です。横線は保留です。';
+}
+pick.onchange=()=>{flipped=false;draw()};btn.onclick=()=>{flipped=!flipped;draw()};draw();
+</script></body></html>

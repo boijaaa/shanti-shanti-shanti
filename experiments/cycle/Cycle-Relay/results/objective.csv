@@ -1,0 +1,13 @@
+flat,ties,mode,plans,paired
+0,original,0,00003333,0
+0,original,1,22223333,4
+0,original,2,22203333,3
+0,reversed,0,00003333,0
+0,reversed,1,22223333,4
+0,reversed,2,22203333,3
+1,original,0,33333333,0
+1,original,1,33333333,0
+1,original,2,33333333,0
+1,reversed,0,00000000,0
+1,reversed,1,00000000,0
+1,reversed,2,00000000,0

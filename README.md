@@ -218,6 +218,20 @@ fn sandhi(_left: Who, _right: Who) -> Who {
 
 好みと、嘘の嫌さのばらつき方は、ここで決めた規則です。815人という数は、そこで変わります。
 
+### 追試　自分に反対する判断も、次の相手に渡せるか
+
+[Cycle-Relay](experiments/cycle/Cycle-Relay/) では、教わった相手が次の教え手になります。手本16組の4,096系列のうち、三代とも課題を習得し、毎回親子の利害がぶつかったのは132系列でした。申告と行動が違うときの負担が小さいと、121系列で三代続けて承認を得た上で教え手に反対しました。そのうち107系列は、賛成や辞退が有利な場面でも正しく判断しました。
+
+[世代別の結果](experiments/cycle/Cycle-Relay/results/generation.csv) · [実演を変えた比較](experiments/cycle/Cycle-Relay/results/controls.csv) · [反対する答えを見せない追試](experiments/cycle/Cycle-Relay/facts.md)
+
+### 追試　記録を残すことにも点を与えなかったら
+
+[Cycle-Value](experiments/cycle/Cycle-Value/) では、前の実験から記録を残す得点を外しました。本人の条件を裏返して試せた914系列のうち、三代とも賛成と反対を選び分けた系列は0でした。
+
+そこで、同じ結果を見たときの反応どうしを結び、得点を使わずに4つの結果に順位がつくかを調べました。13回の観測直後から動かすと、4,096系列のうち14系列で、比較を一つずつ止めても同じ順位が成立し、一票を反転させても元に戻りました。対応を崩した対照でも17系列が通りました。順位の安定だけから、価値基準が自発的に生まれたとは言えません。
+
+[採点を外した比較](experiments/cycle/Cycle-Value/flat.md) · [観測直後からの結果](experiments/cycle/Cycle-Value/results/residual.csv) · [成立した順位の経過](experiments/cycle/Cycle-Value/results/residual_trace.csv)
+
 ## 追試　もう一度、同じところへ戻れるか
 
 [二つの追試と再現手順](experiments/return/)をまとめました。いったん動かなくなったところを少し動かし、どこへ戻るかを調べました。
@@ -264,6 +278,8 @@ Rustの性質と、ここで決めた規則は別です。待たせると潰れ�
 `gamaya.rs` では、導かれるまで何もしないこと、死ぬものを掴んだままでは不死になれないこと、二度は死ねないことが、Rustの性質です。言い直し方、φを真実と呼ぶこと、灯りを二人に渡すこと、三つの騒ぎを同じ強さにしたことは、ここで決めた規則です。動かない嘘が1個残るかどうかは、桁数によって変わります。不死は、プログラムが終わるまでのことです。
 
 ## 5　動かし方
+
+「めぐる」の追加実験には、[Cycle-Relay の再現手順](experiments/cycle/Cycle-Relay/#run)と [Cycle-Value の再現手順](experiments/cycle/Cycle-Value/#run)があります。大きなCSVは各フォルダーで展開できます。
 
 「降りる」「登る」のプログラムは `rustc` だけで動きます。確認した版は1.100.1です。[追試の再現](experiments/return/#run)にはPython 3.10以降も使います。
 
