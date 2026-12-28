@@ -1,0 +1,3 @@
+# Preserve the exact bytes described by each SHA256SUMS on all platforms.
+* -text
+*.gz binary

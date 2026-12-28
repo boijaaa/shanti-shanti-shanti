@@ -1,0 +1,25 @@
+# CSVs expanded locally by restore.py
+/GAM-Phase/results/by_pattern.csv
+/Gamaya-GAM-Yada/results/decisions.csv
+/Gamaya-GAM-Yada/results/explicit.csv
+/Gamaya-GAM-Yada/results/per_pattern.csv
+/Yada-Emergence/results/bank.csv
+/Yada-Emergence/results/draws.csv
+/Yada-Emergence/results/selected.csv
+/Yada-Experiment/results/handoff_runs.csv
+/Yada-Experiment/results/rules.csv
+/Yada-Experiment/results/runs.csv
+/Yada-Experiment/results/training.csv
+/Yada-Oscillation/results/handoff_runs.csv
+/Yada-Oscillation/results/osc_breath.csv
+/Yada-Oscillation/results/osc_breath_mixed.csv
+/Yada-Oscillation/results/osc_runs.csv
+/Yada-Oscillation/results/osc_traces.csv
+/Yada-Oscillation/results/rules.csv
+/Yada-Oscillation/results/runs.csv
+/Yada-Oscillation/results/training.csv
+/Yada-Phi/results/cases.csv
+/Yada-Phi/results/plans.csv
+/Yada-Phi/results/scan.csv
+/Yada-Phi/results/scan_rules.csv
+__pycache__/

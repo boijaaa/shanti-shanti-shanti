@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yada φ　黄金比の波で読む</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f2;color:#1a3337;margin:auto;padding:0 22px 50px;max-width:880px;font:16px/1.85 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}header{border-top:7px solid #096553;padding:32px 0 20px}.k{font:700 13px/1.6 monospace;letter-spacing:.1em;color:#096553}.flex{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,41px);line-height:1.4;margin:19px 0}h2{font-size:clamp(20px,3vw,25px);line-height:1.5;margin:0 0 17px}p{margin:10px 0}section{border-top:1px solid #d4dfd9;padding:25px 0}figure{background:white;border:1px solid #d5ded8;border-radius:14px;padding:20px;margin:16px 0}strong,b,a{color:#006655}a{text-underline-offset:3px}svg,input{display:block;width:100%;accent-color:#096553}svg{margin:16px 0}input{margin:13px 0}small,.note{font-size:13px;color:#486062}button{font:inherit;font-size:14px;padding:5px 12px;cursor:pointer;background:#edf3ee;border:1px solid #bdcec3;border-radius:7px;color:#163731}.highlight{padding:15px 18px;border-left:4px solid #bc5c26;background:#fbecdf;margin-top:16px}.formula{font:1.12em/1.7 Georgia,serif}.wide{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}th,td{text-align:right;border-bottom:1px solid #d4dfd9;padding:10px}th:first-child{text-align:left}thead th{font-size:13px;background:#e7efea}summary{cursor:pointer;font-weight:bold}#right{color:#a84e23}footer{border-top:1px solid #d4dfd9;padding-top:18px}
+@media(max-width:560px){body{padding:0 13px 36px;font-size:15px}figure{padding:12px}th,td{padding:9px 5px;font-size:13px}thead th{font-size:11px}.k{font-size:11px}}@media print{input,button{display:none}figure,table{break-inside:avoid}}
+</style></head><body><header><div class="flex k"><span>YADA　/　φ</span><span>A–F　·　2026.12.28</span></div>
+<h1>黄金比の波で、左右を切り替える</h1>
+<p>1手の進み幅は <strong>1/φ ≈ 0.618034 周</strong>。この波を使うとFでは全4,096系列が輪を埋めました。前回の操作列を調べ直したところ、初期位相を自由にずらしても、この波の高低と完全に一致する列はありませんでした。</p></header>
+<section><h2>01　開始位置をずらして比較する</h2>
+<div class="formula">φ = (1 + √5) / 2　　h(t) = |cos(π(u + t / φ))|<sup>1/φ</sup></div>
+<p><a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/main/descent/descent.rs#L27-L45">descent.rs の波</a>をそのまま使用しました。今回は高さが0.8を超えるとき左と中央、それ以外で中央と右を読みます。後から新しい印は加えません。</p>
+<figure><div class="flex"><label for="phase">初期位相 <b id="u"></b></label><button id="reset">最初に戻す</button></div><input type="range" id="phase" min="0" max="255" value="0" step="1">
+<svg id="wave" viewBox="0 0 680 209" role="img" aria-label="最初の32手の波の高さと、左右の読み分け"></svg>
+<div class="flex"><b id="left"></b><b id="right"></b></div><small>点は最初の32手。破線が高さ0.8、下の色が選ばれた側です。読み取り回数は最初の256手の合計です。</small>
+<div class="highlight">Fの初到達　輪は<b>256手</b>　直線は<b id="finish"></b></div></figure>
+<p>輪では進む向きを変えても空きが毎手一つずつ埋まります。直線では片端に着くと、その方向の操作では増えません。全256位相での初到達は256〜264手、平均260.20手でした。単純に左右を交互に読むと全位相で256手です。</p></section>
+<section><h2>02　輪での増幅と転用</h2>
+<div class="wide"><table><thead><tr><th>実演</th><th>維持した系列</th><th>維持率</th><th>転用率</th></tr></thead><tbody><tr><th>A　0回</th><td>0</td><td><b>0.00%</b></td><td>0.00%</td></tr><tr><th>B　1回</th><td>1,550</td><td><b>37.84%</b></td><td>0.00%</td></tr><tr><th>C　2回</th><td>2,871</td><td><b>70.09%</b></td><td>0.00%</td></tr><tr><th>D　4回</th><td>3,760</td><td><b>91.80%</b></td><td>0.88%</td></tr><tr><th>E　8回</th><td>4,070</td><td><b>99.37%</b></td><td>80.52%</td></tr><tr><th>F　16回</th><td>4,096</td><td><b>100.00%</b></td><td>99.95%</td></tr></tbody></table></div>
+<p class="note">各4,096系列、各256初期位相。維持は257〜1,024手目を通して全257か所が埋まったこと。転用は別の4配置で513〜1,024手目を通して満杯を保ち、未見240記号も保存したことです。実演回数ごとに同じ系列の先頭部分を共有します。</p>
+<p><strong>Fで同じ波を「全体を読む／中央だけを読む」に割り当てると、維持率は86.13%でした。</strong> 左右に分けると、前回学習できていなかった「111」を参照せずに済みます。波をどの操作に接続するかで結果が変わりました。</p></section>
+<section><h2>03　φを選ぶ理由は、増幅量だけで生まれるか</h2>
+<p>左右の切り替え速度を0.5〜1周の513通りから選ぶ試験では、輪で<strong>A〜Fのどの条件でも全候補が同点</strong>でした。閾値にもφを入れず、高低の幅を半分ずつにそろえた試験です。1/φは別枠で採点し、やはり同点でした。</p>
+<p>今回の11規則では、片側を見た結果は、反対側を見た結果を輪の上でずらした形になります。印の総数だけを採点すると、どこに広がったかの差が消えます。直線では速度差が現れましたが、Fで1/φを上回る候補は235通りありました。</p>
+<p>前回の自発的な操作列も、33〜128手と769〜1,024手について再検査しました。任意の初期位相と、二つの操作の入れ替えを許しても、輪と直線の全条件で完全一致は0件です。これは指定した二値の波形への一致判定です。</p></section>
+<section><h2>04　定数を書かずにφを作る</h2>
+<p><a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/main/ascent/gamaya.rs#L67-L84">gamaya.rs の更新式</a>を波の前に接続しました。1から始めて、毎手 x ← 1 + 1/x とし、そのときの1/xを波の進み幅と指数に使います。</p>
+<div class="formula">1 → 2 → 1.5 → 1.66667 → 1.6 → 1.625 → … → φ</div>
+<p>倍精度で38手目にφと同じ表現になりました。Fの輪は全系列で256手、直線は256〜265手で満杯になりました。初期の進み方が違うので、収束後も開始位置のずれが残ります。</p>
+<p class="note">この経路では反復式に正の固定点が組み込まれています。増幅の成績を比べて学習器がφを発見したという結論にはなりません。</p>
+<details><summary>位相の進み幅と左右の回数比</summary><p>0.618034は1手で進む位相です。閾値0.8で高くなる割合は長期的に約50.91%です。別条件で左右の回数をφ対1に指定すると、輪のFは256手、直線は333〜336手で満杯になりました。</p></details></section>
+<footer class="note">257か所の合成実験。音量や生体の測定は含みません。生データと再現手順は同梱のREADMEに記載しました。</footer>
+<script>
+const phi=(1+Math.sqrt(5))/2,arrivals=[260, 260, 260, 260, 260, 260, 260, 260, 260, 260, 260, 258, 260, 258, 258, 261, 258, 261, 261, 258, 258, 258, 256, 258, 258, 258, 261, 258, 261, 261, 261, 261, 261, 261, 258, 261, 258, 258, 263, 263, 263, 263, 261, 258, 261, 258, 261, 261, 259, 261, 259, 261, 261, 261, 261, 261, 259, 258, 258, 258, 259, 261, 261, 261, 261, 261, 259, 261, 259, 261, 261, 259, 261, 259, 261, 264, 264, 261, 264, 259, 259, 261, 259, 261, 262, 262, 262, 262, 262, 261, 262, 261, 261, 261, 259, 261, 261, 261, 261, 262, 261, 262, 261, 259, 261, 259, 261, 261, 261, 261, 261, 261, 259, 259, 259, 259, 259, 259, 259, 259, 259, 259, 262, 259, 262, 259, 259, 262, 259, 262, 264, 262, 262, 262, 259, 262, 262, 262, 264, 262, 262, 262, 262, 262, 262, 262, 260, 260, 260, 260, 262, 262, 262, 262, 260, 259, 260, 259, 260, 262, 260, 262, 260, 260, 260, 260, 260, 260, 259, 259, 259, 259, 260, 262, 262, 262, 262, 260, 257, 260, 257, 257, 262, 260, 262, 262, 262, 262, 262, 260, 262, 257, 257, 260, 257, 260, 262, 262, 262, 262, 260, 257, 257, 257, 257, 260, 260, 260, 260, 260, 258, 260, 258, 260, 258, 257, 258, 257, 258, 260, 260, 260, 260, 258, 258, 258, 258, 260, 260, 260, 260, 260, 260, 260, 263, 260, 260, 260, 258, 260, 260, 260, 263, 261, 260, 261, 260, 260, 261, 260, 261, 260, 260, 260, 260, 260];
+const el=id=>document.getElementById(id);
+function show(){
+ const j=Number(el('phase').value),u=(j+.5)/256;
+ let parts=[],pts=[],high=0;
+ for(let t=1;t<=256;t++){
+  const h=Math.pow(Math.abs(Math.cos(Math.PI*(u+t/phi))),1/phi),b=h>.8;
+  if(b)high++;if(t>32)continue;
+  const x=20+(t-1)*20.5,y=164-145*h,c=b?'#006957':'#b15b2a';
+  pts.push(x+','+y);parts.push('<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"><title>'+t+'手目　'+h.toFixed(4)+'</title></circle><rect x="'+(x-8)+'" y="179" width="16" height="17" rx="3" fill="'+c+'"/>');
+ }
+ el('u').textContent=u.toFixed(5)+' 周'; el('left').textContent='左　'+high+'回';el('right').textContent='右　'+(256-high)+'回';
+ el('finish').textContent=arrivals[j]+'手';
+ el('wave').innerHTML='<path d="M10 48H670" stroke="#647f77" stroke-dasharray="5 4"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#849d97" stroke-width="2"/>'+parts.join('');
+}
+el('phase').oninput=show;el('reset').onclick=()=>{el('phase').value=0;show()};show();
+</script></body></html>

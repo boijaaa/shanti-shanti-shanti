@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAM　3波で順番を覚える</title>
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:auto;padding:0 22px 55px;color:#153539;background:#f6f7f2;font:16px/1.83 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}header{border-top:7px solid #0b685d;padding:30px 0 18px}.meta{font:700 13px/1.6 monospace;color:#066254;letter-spacing:.09em}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.4;margin:20px 0}h2{font-size:clamp(20px,3vw,26px);line-height:1.4;margin:0 0 15px}strong,a,output{color:#026256}p{margin:10px 0}section{padding:28px 0;border-top:1px solid #ced9d6}small,footer,.note{font-size:13px;color:#526666}
+figure{padding:20px;margin:18px 0 12px;background:#fff;border-radius:14px;border:1px solid #d6e0dc}svg,input{display:block;width:100%;accent-color:#006858}input{margin:14px 0}svg{margin:10px auto}select{padding:8px 11px;border-radius:8px;font:inherit;color:#153539;background:#f7f9f7;border:1px solid #afbfbc}text{font:15px sans-serif;fill:#204341}output{font-weight:700}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}tr{border-bottom:1px solid #d4dfd7}td,th{text-align:right;padding:10px}th:first-child{text-align:left}thead th{background:#e6eeea;font-size:13px}.noteBox{border-left:4px solid #ad4c25;background:#fceee2;padding:15px 19px;margin:15px 0}.math{font:22px/1.55 Georgia,serif}footer{border-top:1px solid #ced9d6;padding-top:15px}
+@media(max-width:560px){body{font-size:15px;padding:0 13px 36px}figure{padding:11px}th,td{font-size:13px;padding:9px 4px}thead th{font-size:11px}text{font-size:21px}.meta{font-size:11px}}
+</style></head><body><header><div class="flex meta"><span>GAM　/　φ　·　PHASE</span><span>2026.12.28</span></div>
+<h1>3つの波で、並びの向きを覚える</h1>
+<p>同じ並びを少し遅れて受け取っても、正順と逆順を区別できるか。合成した256組で試すと、<strong>3波の位相を組み合わせる方法は開始時刻のずれに強く、入力を強調するタイミングには敏感</strong>でした。</p>
+<p class="note">数値モデルによる小規模試験。実際の音楽、片眼での読書、人間の記憶や脳波は測定していません。</p></header>
+<section><h2>01　なぜ3波にするのか</h2>
+<p>周波数が f、rf、r²f なら、隣どうしの倍率は一定です。さらに最初の2波の周波数を足すと3波目になるようにすると、正の倍率はφに決まります。</p>
+<p class="math">f + rf = r²f　　r = (1 + √5) / 2</p>
+<p>開始時刻がずれると3波とも位相が変わります。各入力点の重みが移動の前後で同じなら、最初の2波の位相を足して3波目を引くと、周波数が和の条件を満たす限り、時間のずれによる変化は打ち消されます。</p>
+<figure><div class="flex"><label for="mode">周波数の組み合わせ</label><select id="mode"><option value="gold">1、φ、φ²</option><option value="sum">1、1.5、2.5</option><option value="geo">1、1.5、2.25</option></select></div>
+<svg id="view" viewBox="0 0 640 176" role="img" aria-label="時間のずれによる3波の回転と、組み合わせた位相の回転"></svg>
+<div class="flex"><label for="off">開始位置を変える</label><output id="offset"></output></div>
+<input id="off" type="range" min="0" max="120" value="32" step="1"><output id="angle"></output>
+<small>　円は時刻0からの変化分だけを表示。1周は360度です。</small></figure></section>
+<section><h2>02　密な位置を手がかりにした二択</h2>
+<p>48か所のうち12か所が密な型を用意しました。向きが反対でも密な位置の数は同じです。各組で正順と逆順を16例ずつ見せ、未使用の開始位置で32例ずつ判定しました。</p>
+<div class="table"><table><thead><tr><th>読み取り方</th><th>開始位置のみ変更</th><th>さらに1組交換</th></tr></thead><tbody><tr><th>φの3波</th><td>100.0%</td><td>75.8%</td></tr><tr><th>1・1.5・2.5</th><td>100.0%</td><td>73.5%</td></tr><tr><th>1・√2・1+√2</th><td>100.0%</td><td>73.6%</td></tr><tr><th>1・1.5・2.25</th><td>50.7%</td><td>50.6%</td></tr><tr><th>φの3波の大きさのみ</th><td>50.0%</td><td>50.0%</td></tr><tr><th>位置の偏り（3次）</th><td>100.0%</td><td>82.3%</td></tr></tbody></table></div>
+<p class="note">各列16,384判定。1組交換では密な位置と空いた位置を1か所ずつ入れ替えます。既に見た型の向きを判定する課題です。各組で複数回試すため独立な型の数は256です。</p>
+<p>φの3波は1組交換で75.8%。別の和の組も73%台でした。時刻がどちらに偏るかを測る単純な3次の統計量が82.3%で最高でした。φを選べば記憶が最大になるという結果は得られていません。</p></section>
+<section><h2>03　強く拾うタイミングをどこに合わせるか</h2>
+<p>3波の初期位相を1/φ周ずつずらし、余弦の平均で入力に強弱をつけました。次に、その重みを決める時計だけを変えて比較しました。</p>
+<div class="table"><table><thead><tr><th>重みの時計</th><th>開始位置のみ変更</th><th>さらに1組交換</th></tr></thead><tbody><tr><th>外の時計を継続</th><td>70.3%</td><td>64.0%</td></tr><tr><th>入力の先頭で合わせる</th><td>100.0%</td><td>75.4%</td></tr><tr><th>初めの密な点で合わせる</th><td>100.0%</td><td>74.5%</td></tr></tbody></table></div>
+<div class="noteBox">外の時計で強弱を決めると、同じ並びでも到着時刻によって別の場所が強調されます。冒頭で時計を合わせ直すと、同じ場所が毎回強調されます。交換ありでは、強調を加えないφの3波を上回りませんでした。</div></section>
+<section><h2>04　実装した範囲</h2>
+<p>各周波数の複素係数を z₁、z₂、z₃ とし、z₁ z₂ conj(z₃) の向きを単位円に残しました。係数の累積に実数6個を使います。時計、重みの計算、各向きの平均は別途必要です。クラス平均に近いほうを答えます。</p>
+<p>人工的な密度列、固定した3波、位相の読み出しと分類器を実装しました。意味理解、神経回路の学習、多様体への記憶の格納は対象外です。</p></section>
+<footer>関連する理論研究　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10181851/">周波数間の関係についての論文（2022）</a>　この実験の合成課題は独自に設計しました。</footer>
+<script>
+const el=id=>document.getElementById(id);const phi=(1+Math.sqrt(5))/2;
+function show(){
+ const d=+el('off').value,c=el('mode').value;
+ const a=c==='gold'?phi:1.5,b=c==='gold'?phi*phi:(c==='sum'?2.5:2.25);
+ const freq=[1,a,b,1+a-b];let s='';
+ for(let j=0;j<4;j++){
+  const x=80+160*j,y=72,r=50,v=2*Math.PI*d*freq[j]/32-Math.PI/2;
+  const col=j===3?'#ac4b20':'#07675b';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f5f9f5" stroke="#cadad6" stroke-width="2"/><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="22" stroke="#788e8a" stroke-dasharray="4 4"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+r*Math.cos(v))+'" y2="'+(y+r*Math.sin(v))+'" stroke="'+col+'" stroke-width="5"/><circle cx="'+(x+r*Math.cos(v))+'" cy="'+(y+r*Math.sin(v))+'" r="7" fill="'+col+'"/><text x="'+x+'" y="157" text-anchor="middle">'+['第1波','第2波','第3波','合成後'][j]+'</text>'
+ }
+ el('view').innerHTML=s;el('offset').textContent=d+' 位置分';el('angle').textContent='合成後のずれ '+((d*freq[3]/32%1+1)%1*360).toFixed(1)+'°';
+}
+el('off').oninput=show;el('mode').onchange=show;show();
+</script></body></html>

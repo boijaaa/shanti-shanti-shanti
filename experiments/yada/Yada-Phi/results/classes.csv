@@ -1,0 +1,12 @@
+rule,map
+0,zero
+22,XOR
+54,XOR
+90,neighbor
+94,OR
+122,neighbor
+126,OR
+218,neighbor
+222,OR
+250,neighbor
+254,OR

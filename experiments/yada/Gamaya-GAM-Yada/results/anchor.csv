@@ -1,0 +1,3 @@
+anchor,n,observed_correct,oracle_correct,uniform_correct,rescued,lost
+same,13786,10641,10641,10399,0,0
+changed,2598,1573,1947,2021,634,260
