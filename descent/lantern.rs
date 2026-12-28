@@ -10,7 +10,7 @@
 use std::convert::TryFrom;
 
 const BODY: u32 = 8;
-/// 暗い層で傷つく確率。descent.rs の FRAILTY と同じ。
+/// 暗い層で傷つく確率。くじで決めていた頃の descent.rs と同じ。
 const DARK: f64 = 0.5;
 /// 灯りのついた層で傷つく確率。足元が見えるので減る。でも、無くなりはしない。
 const LIT: f64 = 0.05;

@@ -1,29 +1,56 @@
-//! 掘るたびに、魂は起きてくる。体は、傷つく層と傷つかない層がある。
+//! 掘るたびに、魂は起きてくる。体は、黄金比の波が高くなる層(サビ)でだけ削れる。
 //! 底にある火は、触れた者の所有権を奪う。
 
 #![forbid(unsafe_code)] // 「安全じゃない」と書けば通れる近道も、ふさぐ
 
 use mine::{Below, Delver};
 
-/// 一層降りるごとに、体が傷つく確率。1.0 なら必ず傷つく。小さくするほど底は遠くなる。
-const FRAILTY: f64 = 0.5;
+/// 黄金比 φ。
+const PHI: f64 = 1.618_033_988_749_895;
 
-// 決して傷つかない体は火に着けず、潜りが終わらない。だからコンパイルの時点で断る。
-const _: () = assert!(FRAILTY > 0.0 && FRAILTY <= 1.0, "傷つく確率は、0より大きく1以下");
+/// 波がこの高さを超えた層が、サビ。上げるほどサビが減って、底は遠くなる。
+/// 0.8 だと、およそ半分の層がサビになる。
+const CHORUS: f64 = 0.8;
+
+// サビの来ない曲では火に着けず、潜りが終わらない。だからコンパイルの時点で断る。
+const _: () = assert!(CHORUS >= 0.0 && CHORUS < 1.0, "サビの高さは、0以上1未満");
 
 /// 坑道。ここは壁の向こうで、外からは pub の付いた入口しか使えない。
 /// 火も魂も外では作れないので、目覚めた者になるには、火に着くしかない。
 mod mine {
-    use super::FRAILTY;
+    use super::{CHORUS, PHI};
     use std::collections::hash_map::RandomState;
+    use std::f64::consts::PI;
     use std::fmt;
     use std::hash::{BuildHasher, Hasher};
 
-    /// くじを引く。傷なら1、無傷なら0。動かすたびに違う目が出る。
-    fn cast_lot() -> u32 {
-        let drawn = RandomState::new().build_hasher().finish() >> 11;
-        let drawn = drawn as f64 / (1u64 << 53) as f64; // 0以上1未満
-        (drawn < FRAILTY) as u32
+    /// 黄金比の波。一層降りるごとに、1/φ 周だけ進む。
+    /// φ は割り切れない数なので、同じ並びを繰り返すことがない。それでいて、偏らない。
+    struct Wave {
+        phase: f64,
+    }
+
+    impl Wave {
+        /// 曲のどこから始まるかは、動かすたびに違う。
+        fn from_somewhere() -> Self {
+            let drawn = RandomState::new().build_hasher().finish() >> 11;
+            let drawn = drawn as f64 / (1u64 << 53) as f64; // 0以上1未満
+            Wave { phase: drawn * PI / PHI }
+        }
+
+        /// 一層ぶん進めて、いまの高さ(0から1)を返す。
+        fn advance(&mut self) -> f64 {
+            self.phase += PI / (PHI * PHI); // 下で φ を掛けるので、波の一周(π)のちょうど 1/φ になる
+            (self.phase * PHI).cos().abs().powf(1.0 / PHI)
+        }
+    }
+
+    /// 波の高さを、見える形にする。いちばん上の █ が、サビ。
+    fn crest(height: f64) -> char {
+        if height > CHORUS {
+            return '█';
+        }
+        ['▁', '▂', '▃', '▄', '▅', '▆', '▇'][(height / CHORUS * 7.0).min(6.0) as usize]
     }
 
     /// 値をひとつも持たない型。魂の「疲れ」は作ることができない。
@@ -83,6 +110,7 @@ mod mine {
         body: Body,
         soul: Soul,
         depth: u32,
+        wave: Wave,
     }
 
     /// 降りた先にあるのは、続きの闇か、火か。
@@ -113,13 +141,16 @@ mod mine {
                 body: Body(8),
                 soul: Soul(0),
                 depth: 0,
+                wave: Wave::from_somewhere(),
             }
         }
 
         /// self を消費する。一段降りたら、降りる前の自分には戻れない。
         pub fn descend(mut self) -> Below {
             self.depth += 1;
-            self.body.0 = self.body.0.saturating_sub(cast_lot());
+            let height = self.wave.advance();
+            let chorus = height > CHORUS;
+            self.body.0 = self.body.0.saturating_sub(chorus as u32); // サビの層でだけ、体が削れる
 
             let soul = match self.soul.endure() {
                 Ok(s) => s,
@@ -127,12 +158,14 @@ mod mine {
             };
 
             println!(
-                "{:>2}層 {}{}  体{} 魂{}",
+                "{:>2}層 {} {}{}  体{} 魂{}{}",
                 self.depth,
+                crest(height),
                 "  ".repeat(self.depth as usize),
                 self.guise,
                 self.body.0,
                 soul,
+                if chorus { " サビ" } else { "" },
             );
 
             self.guise = self.guise.rhyme();
