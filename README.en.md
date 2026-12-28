@@ -8,6 +8,14 @@
 
 I replaced `return` with `become`, and a dive that used to crash at about 130,000 layers no longer crashed even at 5 billion. Only one word changed. In memory, meanwhile, nothing had descended a single layer.
 
+I was translating a song into Rust. I said "become", and Rust really had that word.
+
+Can you tell which song? The answer, reversed:
+
+```rust
+"emalF eht dniF".chars().rev().collect::<String>()
+```
+
 The title is the word repeated three times at the end of an Upanishad. It means becoming still. The verb it comes from, śam, holds a whole sequence in one word: to labor and grow tired, to stop, to become quiet. The dive went farthest while staying still, so I chose this title.
 
 ```rust
