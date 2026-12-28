@@ -1,7 +1,22 @@
-//! 掘るほど体は削れ、魂は起きてくる。
+//! 掘るたびに、魂は起きてくる。体は、傷つく層と傷つかない層がある。
 //! 底にある火は、触れた者の所有権を奪う。
 
+use std::collections::hash_map::RandomState;
 use std::fmt;
+use std::hash::{BuildHasher, Hasher};
+
+/// 一層降りるごとに、体が傷つく確率。1.0 なら必ず傷つく。小さくするほど底は遠くなる。
+const FRAILTY: f64 = 0.5;
+
+// 決して傷つかない体は火に着けず、潜りが終わらない。だからコンパイルの時点で断る。
+const _: () = assert!(FRAILTY > 0.0 && FRAILTY <= 1.0, "傷つく確率は、0より大きく1以下");
+
+/// くじを引く。傷なら1、無傷なら0。動かすたびに違う目が出る。
+fn cast_lot() -> u32 {
+    let drawn = RandomState::new().build_hasher().finish() >> 11;
+    let drawn = drawn as f64 / (1u64 << 53) as f64; // 0以上1未満
+    (drawn < FRAILTY) as u32
+}
 
 /// 値をひとつも持たない型。魂の「疲れ」は作ることができない。
 enum Fatigue {}
@@ -88,7 +103,7 @@ impl Delver {
     /// self を消費する。一段降りたら、降りる前の自分には戻れない。
     fn descend(mut self) -> Below {
         self.depth += 1;
-        self.body.0 = self.body.0.saturating_sub(1);
+        self.body.0 = self.body.0.saturating_sub(cast_lot());
 
         let soul = match self.soul.endure() {
             Ok(s) => s,
