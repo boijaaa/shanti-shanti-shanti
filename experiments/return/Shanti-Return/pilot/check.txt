@@ -1,0 +1,7 @@
+Circuit count, unique states, min separation: 480 264 Counter({4: 264})
+Distinct observed patterns (upper bound on exact recoveries without private history): 121726
+Multiplicity histogram: [(1, 114222), (2, 6198), (3, 1002), (4, 240), (5, 24), (6, 40)]
+Verified all endpoints by category and the primary endpoints exactly: 545160
+C, D, D→C exact: Counter({(True, True, True): 57301, (True, False, False): 34074, (True, False, True): 30351, (False, False, False): 8000, (False, False, True): 1218})
+D outcome, D→C exact: Counter({('same', True): 57301, ('invalid', False): 39798, ('invalid', True): 31569, ('other', False): 2276})
+Maximum exact matches before vs after D (finite uniform support): 121726 105986

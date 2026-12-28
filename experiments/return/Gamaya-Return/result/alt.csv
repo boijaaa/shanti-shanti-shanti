@@ -1,0 +1,13 @@
+quantity,count
+excluded_nan,16777214
+tested,4278190082
+U_once_then_T_phi,4278190080
+U_once_then_T_negative,0
+U_once_then_T_nan,2
+U_once_then_T_other_at_cap,0
+max_T_after_U_once_to_phi,37
+U_always_period_two,4273995772
+U_always_nan,4194310
+U_always_fixed_outside_pair,0
+U_always_other_at_cap,0
+max_U_checked_until_pair_min_one,37

@@ -1,0 +1,4 @@
+kind,type_id,stimulus,original,mask,post,A,B,C,D,E
+both_right,0,0,000ffff0,00000003,000ffff3,000ffff0,000ffff0,000ffff0,000ffff0,000ffff0
+C_only,0,2,000ffff0,00000009,000ffff9,000ffff0,000ffff0,000ffff0,000ffff8,000ffff0
+both_wrong,2,61,003ffffc,0000000c,003ffff0,003ffffc,003ffffc,000ffff0,003ffff0,003ffff8

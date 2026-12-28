@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamaya　止まったところを、もう一度だけ確かめる</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.85 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#f6f5ee;color:#162f32;font-variant-numeric:tabular-nums}body{margin:0}main{max-width:810px;width:91%;margin:auto;padding:38px 0 50px}header{border-top:5px solid #136b62;padding:15px 0 26px}.cap{display:flex;justify-content:space-between;letter-spacing:.12em;color:#34655e;font-size:12px;font-weight:bold}h1,h2,h3{line-height:1.45;margin:12px 0;text-wrap:balance}h1{font:700 clamp(26px,5vw,45px)/1.47 "Yu Mincho",serif;margin-top:25px}h2{font-size:clamp(20px,4.7vw,27px)}h3{font-size:18px;margin-top:25px}section{border-top:1px solid #bdcdc5;padding:22px 0 27px}p{margin:.8em 0}.note,footer{font-size:13px;color:#475e5e;line-height:1.76}.stat{background:#0f514b;border-radius:10px;padding:20px 23px;color:#fff;margin:18px 0 10px}.stat b{display:block;font:700 clamp(26px,6vw,46px)/1.35 system-ui}.stat span{font-size:14px;color:#deece7}table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}td,th{border-bottom:1px solid #ced8d3;text-align:right;padding:10px 7px}th:first-child,td:first-child{text-align:left}thead{background:#e0ebe4}td{vertical-align:top}.accent{color:#095e56;font-weight:700;background:#eaf1eb}.warn{color:#904214}b,strong,a{color:#075f58}.stat b{color:#fff}a{text-underline-offset:3px}.box{padding:14px 18px;border-left:4px solid #a45329;background:#f1e8d9;margin:19px 0}.ops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.ops div{background:#fffef8;border:1px solid #d5ded4;border-radius:8px;padding:14px}.ops b{display:block;font:600 clamp(17px,3vw,22px)/1.6 Georgia,serif}.ops span{font-size:13px}ol{padding-left:1.5em}li{margin:6px 0}code{font: .94em monospace}footer{border-top:2px solid #19534c;padding-top:14px}.details td,.details th{text-align:left}.nowrap{white-space:nowrap}
+@media(max-width:525px){html{font-size:15px}main{padding-top:20px}td,th{padding:7px 3px;font-size:12px;overflow-wrap:anywhere}h1{font-size:26px}.ops{gap:7px}.ops div{padding:9px}.ops b{font-size:16px}.stat{padding:15px}.details th:first-child{width:34%}.cap{letter-spacing:.07em}}
+@media print{html{font-size:12px;background:white}main{padding:0;width:100%}*{print-color-adjust:exact}table,.ops,.box,.stat{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body><main>
+<header><div class="cap"><span>SHANTI　／　GAMAYA</span><span>2026.12.28</span></div>
+<h1>止まったところを、<br>もう一度だけ確かめる</h1>
+<p>元の式で止まる数が二つあります。片方は少し動かしても元に戻り、もう片方は離れていきます。この差を使って、正解の値を与えずに停止を判断できるか試しました。</p>
+<div class="stat"><span>追加した自動再検査で φ に到達</span><b>4,278,190,082 通り</b><span>NaN を除く f32 の全ビット列。未到達 0 件、最大38回の更新。</span></div>
+<p class="note">元の実装をRustで2回実行したうえで、別途、再検査の規則を追加しました。上の数は追加実験の結果です。人や言語モデルの認知は測っていません。</p></header>
+<section><div class="cap">01　／　原版</div>
+<h2>導く処理と、行き先を決める処理</h2>
+<p><a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/1247b7bb9d1414420a68a03111a1b5f50911b459/ascent/gamaya.rs">gamaya.rs</a> の <code>gamaya</code> は旅人の処理を何度も呼び出します。行き先に関する情報は渡しません。数値をどう更新するかは、旅人 <code>Asat</code> の側にあります。</p>
+<table class="details"><thead><tr><th>項目</th><th>実際の出力・確認内容</th></tr></thead><tbody>
+<tr><th>潜る</th><td>開始前は0層。実行すると50億層まで到達。別試験で3層目に呼び出しを中断した間は3層のまま。</td></tr>
+<tr><th>偽りから真実へ</th><td>最初からφの1件を除く4,278,190,081件中、4,278,190,080件がφに到達。残る1件は負の固定点。最大37回。</td></tr>
+<tr><th>闇から光へ</th><td>手渡し率75%で、灯りが50個以上に達した割合は88.9%。5条件で各400万回を実行。</td></tr>
+<tr><th>死から不死へ</th><td>通常の所有値の破棄は1回。<code>Box::leak</code> 後の共有参照を2回手放しても本体の破棄は0回。</td></tr>
+<tr><th>静けさ</th><td>3方向からの揺れの二乗平均平方根は、初期値を100%とすると100 → 82 → 58 → 0%。</td></tr>
+</tbody></table>
+<p class="note">局所変数への参照を保持する例と、移動済みの値を再度破棄する例で、コンパイルエラー E0597・E0382 を確認しました。文字列リテラルのような静的寿命を持つ参照なら、保持したままでも通りました。制約は参照先がいつまで有効かにあります。</p></section>
+<section><div class="cap">02　／　復帰試験</div><h2>同じように止まっても、動かすと差が出る</h2>
+<p>元の更新式を <b>T(x) = 1 + 1/x</b> と呼びます。前後の値が変わらない二つの点について、上下4,096通りずつ、計8,192個の近い数にずらしました。負の点は実験のために直接置きました。</p>
+<table><thead><tr><th>元の点への復帰</th><th>約1.618034</th><th>約−0.618034</th></tr></thead><tbody>
+<tr><th>A　履歴を再生</th><td>8,192</td><td>8,192</td></tr>
+<tr><th>B　終値を復元</th><td>8,192</td><td>8,192</td></tr>
+<tr class="accent"><th>C　停止条件のみ</th><td>8,192</td><td>0</td></tr>
+<tr class="accent"><th>D　判定せず64回</th><td>8,192</td><td>0</td></tr>
+<tr><th>E　初回だけ倍精度</th><td>8,192</td><td>0</td></tr>
+</tbody></table>
+<p>AとBは記録から再現する対照です。CとDは過去の値を渡しません。負の点での復帰0件も、全件が正のφに着いています。<strong>元の状態を取り戻せたかと、φへ到達したかで評価が逆になります。</strong></p>
+<p>実数での局所的な変化の大きさは |T′(x)| = 1/x² です。φ付近では小さなずれが約0.382倍に縮み、負の固定点付近では約2.618倍に広がります。実際のプログラムでは各演算に丸めも加わります。</p>
+<div class="box">さらに、元の「静けさ」の±1の揺れをTの計算後に3個、2個、1個と加えた後、揺れを止めました。全64通りで、正の点からは64通りともφに復帰しました。負の点からは61通りがφへ移り、3通りは元の負の点に戻りました。</div>
+<p class="note">この時系列の刺激は追加設計です。各段階で全ての符号の組み合わせを等しく扱っています。</p></section>
+<section><div class="cap">03　／　式を一度だけ変える</div>
+<h2>丸め方の差で、負の固定点から出る</h2>
+<div class="ops"><div><span>元の式</span><b>T(x) = 1 + 1/x</b></div><div><span>確認用の式</span><b>U(x) = (x + 1)/x</b></div></div>
+<p>有限でゼロでない実数では同じ式です。f32で負の固定点にUを1回だけ使うと、表現可能な隣の値へ動きました。</p>
+<table class="details"><thead><tr><th>負の固定点に行った操作</th><th>結果</th></tr></thead><tbody>
+<tr><th>元のTを続ける</th><td>−0.618034 のまま</td></tr>
+<tr><th>f64に変換してすぐ戻す</th><td>元と同じ値。変化なし</td></tr>
+<tr><th>最後までf64でT</th><td>元のf32の値を出発点に、58回でf64のφへ</td></tr>
+<tr><th>初回だけf64でT</th><td>−0.61803395 に動き、f32のTをさらに37回でφへ</td></tr>
+<tr class="accent"><th>f32のUを1回</th><td>同じ隣の値に動き、Tをさらに37回でφへ</td></tr>
+<tr><th>Uを続ける</th><td>1.618034 と 1.6180339 を交互に繰り返す</td></tr>
+</tbody></table>
+<h3>全数で確かめた結果</h3>
+<table><thead><tr><th>動かし方</th><th>φで停止</th><th>2点を往復</th><th>NaN発生</th></tr></thead><tbody>
+<tr><th>Uを初回に1回</th><td>4,278,190,080</td><td>0</td><td>2</td></tr>
+<tr><th>常にU</th><td>0</td><td>4,273,995,772</td><td>4,194,310</td></tr>
+<tr class="accent"><th>停止時に再検査</th><td>4,278,190,082</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p class="note">初回にUを使うと正負の無限大でNaNになります。常にUを使う場合、途中で無限大を経てNaNに至る例もあります。入力からはNaNを除き、正負のゼロと正負の無限大を含めました。</p>
+<h3>追加した自動再検査</h3>
+<ol><li>まずTを使います。値が変わればそのまま進みます。</li><li>変わらなかった時だけ、Uによる値を仮に作ります。</li><li>仮の値にTを使って元に戻るなら、動かずに停止します。戻らなければ仮の値を採用して、通常のTに戻します。</li></ol>
+<p>正の点では仮にずらしてもすぐ戻ります。負の点では戻りません。検査にφの値は渡していません。<strong>全数中、元の停止を取り消したのは1件だけ</strong>で、その1件が38回の更新でφに着きました。原版の <code>Asat</code> にも新しい規則を差し込んで照合しました。</p>
+<p class="note">この検査方法は実験者が追加しました。更新を進める呼び出しは引き続き必要です。任意の式や認知主体への一般化は未検証です。</p></section>
+<section><div class="cap">04　／　灯り</div><h2>一つだけ残ったとき、また増やせるか</h2>
+<p>一度50個に達した後、灯りを減らしたと仮定します。手渡し成功率を 1/φ（約61.8%）として、残りの数から再び50個以上に届く確率を連立方程式で求めました。</p>
+<table><thead><tr><th>残った灯り</th><th>0個</th><th>1個</th><th>2個</th><th>5個</th></tr></thead><tbody><tr><th>再到達率</th><td>0%</td><td>61.80%</td><td>85.41%</td><td>99.19%</td></tr></tbody></table>
+<p>手渡し成功率が50%の場合、1個から50個以上に届く確率は1.91%でも、永遠に残る確率は0%です。原版の5条件で1個から始める場合、両者の差は確率で最大3.84×10⁻¹⁰未満でした。</p>
+</section>
+<footer>2026.12.28　／　Rust 1.103.0-nightly、Linux x86_64、最適化 -O。元の実装は <a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/1247b7bb9d1414420a68a03111a1b5f50911b459/ascent/gamaya.rs">GitHub の固定版</a> です。付属の再現一式にソース差し替え用スクリプト、全数集計、個別の軌跡、検算手順があります。</footer>
+</main></body></html>

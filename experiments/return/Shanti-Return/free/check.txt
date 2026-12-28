@@ -1,0 +1,5 @@
+All basin and one-time shock results verified.
+One bit by outcome pair (forward, reverse)
+{(True, True): 0.54998372, (True, False): 0.17257487, (False, False): 0.09905599, (False, True): 0.17838542}
+Alternate weighting by uniform initial states
+{('forward', 0): 1.0, ('forward', 1): 0.80653381, ('forward', 2): 0.66073608, ('forward', 3): 0.48226711, ('forward', 4): 0.28474121, ('forward', 5): 0.11965942, ('forward', 6): 0.0259879, ('forward', 7): 0.0, ('forward', 8): 0.0, ('forward', 'all'): 0.31375122, ('reverse', 0): 1.0, ('reverse', 1): 0.81611633, ('reverse', 2): 0.65346854, ('reverse', 3): 0.47193909, ('reverse', 4): 0.28432617, ('reverse', 5): 0.12735421, ('reverse', 6): 0.03176444, ('reverse', 7): 0.0, ('reverse', 8): 0.0, ('reverse', 'all'): 0.31319809}

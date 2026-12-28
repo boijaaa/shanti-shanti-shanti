@@ -1,0 +1,13 @@
+origin,first_operation,initial_for_T,initial_bits,extra_T_changes,destination
+phi,original,1.61803400516510010,3fcf1bbd,0,phi
+phi,cast_only,1.61803400516510010,3fcf1bbd,0,phi
+phi,once64,1.61803400516510010,3fcf1bbd,0,phi
+phi,once_U,1.61803388595581055,3fcf1bbc,1,phi
+phi,one_ulp_down,1.61803388595581055,3fcf1bbc,1,phi
+phi,one_ulp_up,1.61803412437438965,3fcf1bbe,2,phi
+negative,original,-0.61803400516510010,bf1e377a,0,negative
+negative,cast_only,-0.61803400516510010,bf1e377a,0,negative
+negative,once64,-0.61803394556045532,bf1e3779,37,phi
+negative,once_U,-0.61803394556045532,bf1e3779,37,phi
+negative,one_ulp_down,-0.61803406476974487,bf1e377b,36,phi
+negative,one_ulp_up,-0.61803394556045532,bf1e3779,37,phi

@@ -1,0 +1,9 @@
+origin,shock,n,A_exact,B_exact,C_exact,D_exact,E_exact,C_phi,D_phi,E_phi,C_max_steps,E_max_extra
+phi,clean,1,1,1,1,1,1,1,1,1,0,0
+phi,near,8192,8192,8192,8192,8192,8192,8192,8192,8192,11,10
+phi,one_bit,31,31,31,31,31,31,31,31,31,20,19
+phi,opposite,1,1,1,0,0,1,0,0,1,0,37
+negative,clean,1,1,1,1,1,0,0,0,1,0,37
+negative,near,8192,8192,8192,0,0,0,8192,8192,8192,37,36
+negative,one_bit,32,32,32,0,0,0,32,32,32,37,36
+negative,opposite,1,1,1,0,0,0,1,1,1,0,0
