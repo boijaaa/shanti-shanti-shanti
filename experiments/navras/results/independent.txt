@@ -1,0 +1,8 @@
+condition,settled_n,settled_started,unsettled_test_n,first_at_1,zero_t1,first_after_1,late_full_257_512,already_fixed,latest_t,latest_runs
+A,4096,0,4096,0,4096,0,0,4096,0,
+B,4096,0,4096,2075,2021,350,32,86,4,1651
+C,4096,0,4096,2042,2054,344,74,80,4,1267 1756
+D,4096,0,4096,2011,2085,376,143,62,4,220 1411 1523 2140
+E,4096,0,4096,2004,2092,375,230,80,4,1244 3315 3571
+F,4096,0,4096,2137,1959,363,319,76,4,259 1923 3164 4060
+All 24576 fitted rules and fully settled cases verified.

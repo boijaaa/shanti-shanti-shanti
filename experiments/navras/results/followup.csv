@@ -1,0 +1,7 @@
+condition,n,at_last,at_last_held,only_last_start,only_last_hold,veto_last_start,veto_last_hold,held111off,held111on
+A,0,0,0,0,0,0,0,0,0
+B,350,302,22,312,25,48,8,0,133
+C,344,303,63,315,65,41,11,0,226
+D,376,339,128,347,132,37,15,0,352
+E,375,324,198,335,206,51,32,0,370
+F,363,328,288,337,296,35,31,0,363

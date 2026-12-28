@@ -1,0 +1,7 @@
+order,observed_bits,initial_zero,full_fixed,left_full_fixed,never_nonzero,first_at_1,first_after_1,zero_at_0_and_1,latest_first_t
+forward,1,131072,2504,0,77810,45468,7794,85604,4
+forward,4,143360,2757,0,17967,119188,6205,24172,4
+forward,8,128,3,0,3,125,0,3,1
+reverse,1,131072,2504,0,77616,45374,8082,85698,4
+reverse,4,143360,2757,0,17299,120219,5842,23141,4
+reverse,8,128,3,0,3,125,0,3,1

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navras　静止と増幅の境界</title>
+<style>
+:root{--bg:#f7f6f0;--ink:#172f35;--sea:#006659;--soft:#e4efe9;--muted:#506366;--line:#cdd6ce;--warn:#9b4924}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans CJK JP',sans-serif;font-variant-numeric:tabular-nums}main{width:min(860px,90%);margin:auto;padding:32px 0 64px}
+header{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px;align-items:baseline;font:600 14px system-ui;letter-spacing:.14em}header small{letter-spacing:.07em}h1,h2,h3,p{margin:0}h1{font:650 clamp(27px,5vw,47px)/1.48 'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif;letter-spacing:.02em;margin:28px 0 15px}h2{font-size:clamp(20px,3vw,27px);line-height:1.5;letter-spacing:.01em;margin:6px 0 13px}h3{font-size:17px;margin:15px 0 5px}p+p{margin-top:12px}strong,b{font-weight:700}strong{color:var(--sea)}
+section{border-top:1px solid var(--line);padding:28px 0 31px}.hero{padding-bottom:26px}.intro{font-size:clamp(16px,1.8vw,18px)}.label{color:var(--sea);font:700 12px/1.6 system-ui;letter-spacing:.12em}small,.note{font-size:13px;line-height:1.75;color:var(--muted)}.note{margin-top:12px}.hero .label{margin-top:30px}.stats{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);padding-block:19px;margin-top:23px;gap:24px}.stats div+div{border-left:1px solid var(--line);padding-left:24px}.stats span,.stats small{display:block}.stats b{font:600 clamp(32px,5vw,53px)/1.4 Georgia,serif;letter-spacing:-.02em}.stats em{font:500 clamp(16px,3vw,22px) system-ui;color:var(--muted)}
+.hero+section{border-top:none;padding-top:3px}
+.chip{display:inline-block;line-height:1.6;padding:0 6px;border-radius:4px;font:500 14px/1.65 ui-monospace,monospace;background:var(--soft)}
+table{border-collapse:collapse;width:100%;margin:18px 0 8px;text-align:right;line-height:1.55;font-size:15px}td,th{padding:11px 9px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead{color:var(--muted);font-size:13px}tbody tr:last-child{background:var(--soft);font-weight:600}
+.trace{background:#102e34;color:#f6faf7;border-radius:15px;margin-top:19px;padding:22px;--line:#3e5759}button,input{font:inherit;cursor:pointer;accent-color:#8ce5bf}button{background:none;color:inherit;border:1px solid #557679;border-radius:8px;padding:7px 10px;font-size:14px;min-height:42px;line-height:1.45;touch-action:manipulation}button[aria-pressed=true]{background:#bcf0d6;color:#123134;border-color:#bcf0d6;font-weight:700}button:focus-visible{outline:3px solid #ffb98f}button:disabled{opacity:.45}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.display{margin:22px 0 9px;display:flex;justify-content:space-between;gap:12px;align-items:center}.display span,.trace small{display:block;font-size:13px;color:#c5d9d8}.display b{font:500 26px/1.4 ui-monospace,monospace}.display div:last-child{text-align:right}.bits{display:flex;gap:4px;margin-top:4px}
+.bits i{font:500 16px/31px ui-monospace,monospace;background:#284a4f;color:#bdd1d0;width:24px;text-align:center;border-radius:4px}.bits i.on{background:#93e0c0;color:#132f35}.bits i.edge{outline:2px solid #ffbe82}
+.strip{width:100%;height:13px;background:#375258;border-radius:3px;overflow:hidden;margin:10px 0 17px}.fill{background:#93e0c0;height:100%;width:0}
+.control{border-top:1px solid var(--line);padding-top:13px;display:flex;gap:9px;align-items:center}.control input{min-width:0;flex:1;width:50%;height:35px}.control button{padding-inline:14px}.jump{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 13px}.jump button{flex:1;white-space:nowrap;font-size:13px;padding:5px}.trace .event{color:#ffcf9e;font-size:15px;min-height:3.2em;line-height:1.6}
+.callout{margin:18px 0 0;padding:15px 20px;background:var(--soft);border-left:3px solid var(--sea)}.steps{list-style:none;margin:16px 0 0;padding:0}.steps li{display:grid;grid-template-columns:116px 1fr;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}.steps b{font-size:14px;color:var(--sea)}.steps span{font-size:15px}.smallmap{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:650;cursor:pointer}details p{font-size:14px;margin-top:12px}footer{font-size:12px;color:var(--muted)}ul{padding-left:1.3em}li+li{margin-top:7px}
+@media(max-width:580px){main{width:91%;padding-top:22px}body{font-size:15px}header{font-size:12px}.stats{gap:12px}.stats div+div{padding-left:12px}.stats span{font-size:14px;font-weight:600}.stats small{font-size:12px}.trace{padding:16px}.tabs{grid-template-columns:1fr 1fr}.bits{gap:3px}.bits i{width:18px;font-size:14px}.display b{font-size:22px}td,th{padding:9px 4px}table{font-size:14px}thead{font-size:12px}.steps li{grid-template-columns:99px 1fr;gap:8px}.steps span{font-size:14px}.steps b{font-size:13px}.jump{display:grid;grid-template-columns:repeat(4,1fr)}.display span{font-size:12px}.display{gap:6px}.control button{padding-inline:10px}.callout{padding:12px}}
+@media(max-width:360px){.display{flex-wrap:wrap}.bits i{width:15px}.stats em{font-size:14px}.display b{font-size:19px}td,th{padding-inline:2px}}
+@media print{body{font-size:10pt;background:white}main{width:100%;padding:0}.trace{display:none}.stats,table,.callout,.steps{break-inside:avoid}h2,h3{break-after:avoid}section{padding:15px 0}details:not([open])>*{display:block}}
+</style></head>
+<body><main>
+<header><span>NAVRAS &nbsp; / &nbsp; 09</span><small>2026.12.28　実験記録</small></header>
+<div class="hero">
+<h1>静止したあとに、<br>増幅は始まるか。</h1>
+<p class="intro">9区分を接続して調べました。<strong>内部と出力の両方が固定されると、印は一つも生まれませんでした。</strong>出力だけが静かな場合は、内部の最後の変化が、最初の印を生むことがありました。</p>
+<div class="stats">
+<div><span>全状態が固定</span><b>0</b><em> / 24,576</em><small>A〜Fの全試行で、固定後の開始はゼロ</small></div>
+<div><span>出力だけを観測</span><b>363</b><em> / 1,959</em><small>条件Fで、最初の2時点がゼロの後に開始</small></div>
+</div>
+<p class="note">左は6条件の延べ試行数、右は16回の実演を使ったFの一部です。右のうち319件が257手目から512手目まで全257点を維持しました。</p>
+</div>
+<section>
+<span class="label">01　観測記録</span>
+<h2>0が4回続いたあと、1点が生まれた</h2>
+<p>条件Fの系列1923では、出力がゼロの間も8ビットの内部回路が変化しました。4手目に右端のビットが切り替わり、同時に内部が固定されました。ここで生じた1点が、132手目に全257点まで広がりました。</p>
+<div class="trace" id="demo" hidden>
+<div class="tabs" aria-label="記録の切り替え">
+<button data-k="1923" aria-pressed="true">内部が動く</button><button data-k="fixed" aria-pressed="false">完全静止</button>
+<button data-k="cut" aria-pressed="false">接続を切る</button><button data-k="259" aria-pressed="false">規則を比較</button>
+</div>
+<div class="display">
+<div><span>時点</span><b id="time">4</b></div>
+<div><span>内部の8ビット</span><div id="bits" class="bits"></div></div>
+<div><span>出力の印</span><b id="count">1</b><span>全257点</span></div>
+</div>
+<div class="strip"><div class="fill" id="fill"></div></div>
+<div id="event" role="status" class="event"></div>
+<div class="control"><button type="button" id="prev">−1手</button><input id="timeSlider" type="range" min="0" max="512" value="4" step="1" aria-label="表示する時点"><button type="button" id="next">＋1手</button></div>
+<div class="jump"><button data-t="0">開始時</button><button data-t="3">3手</button><button data-t="4">4手</button><button data-t="6">6手</button><button data-t="64">64手</button><button data-t="132">132手</button><button data-t="257">257手</button><button data-t="512">512手</button></div>
+<small id="source"></small>
+</div>
+<noscript><p class="note">下の表で各時点の値を確認できます。JavaScriptが使えるブラウザでは手順ごとの記録も開けます。</p></noscript>
+<table><thead><tr><th>時点</th><th>内部状態</th><th>系列1923<br>規則254</th><th>系列259<br>規則126</th></tr></thead>
+<tbody>
+<tr><td>0</td><td class="smallmap">10001100</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td class="smallmap">01001000</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td class="smallmap">11001010</td><td>0</td><td>0</td></tr>
+<tr><td>3</td><td class="smallmap">11100010</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td class="smallmap">11100011</td><td>1</td><td>1</td></tr>
+<tr><td>5</td><td class="smallmap">11100011</td><td>3</td><td>3</td></tr>
+<tr><td>6</td><td class="smallmap">11100011</td><td>5</td><td>4</td></tr>
+<tr><td>132</td><td class="smallmap">11100011</td><td>257</td><td>4</td></tr>
+</tbody></table>
+<p class="note">2系列は集計後に選んだ比較例です。いずれも回路3を使い、⑦で内部の変化を残した条件です。最初から完全に静止させた系列1923では、内部は全時点で11100011、出力は0です。</p>
+</section>
+<section><span class="label">02　9区分の接続</span>
+<h2>⑧から⑨へ、再開の合図を送らない</h2>
+<p>歌の順序をもとに、Shantiの8ビット回路とYadaの257点の輪を接続しました。①〜⑦で初期状態と規則を準備します。⑧と⑨は同じ更新式を観測する二つの区間です。⑨に進むときに印を足したり、規則を変えたりする処理はありません。</p>
+<ol class="steps">
+<li><b>① Asato</b><span>前半の実演から、どの配置で何を変えるかを数えます。</span></li>
+<li><b>② Narayanaya</b><span>配置別に多数決をとり、暫定規則と集計を残します。</span></li>
+<li><b>③ Shanti</b><span>前半最後の記号から内部回路を動かし、変化が止まるまで待ちます。</span></li>
+<li><b>④ Adityaya</b><span>後半の実演を受け取り、最後の記号の1に対応する内部ビットを反転します。外部入力はここで終わります。</span></li>
+<li><b>⑤ Asato</b><span>後半に現れた配置と変化を同じ方法で数えます。</span></li>
+<li><b>⑥ Narayanaya</b><span>前半と後半を合算し、輪を更新する規則を固定します。</span></li>
+<li><b>⑦ Shanti</b><span>本試験は内部が落ち着くまで待ちます。比較では待たずに内部変化を残します。どちらも出力の輪は空です。</span></li>
+<li><b>⑧ Yadapañca</b><span>手放した時点と1手後の内部・出力を比較し、完全静止を判定します。</span></li>
+<li><b>⑨ Yada</b><span>同じ系をそのまま追い、初めの1点が生じるか、どこまで広がるかを記録します。</span></li>
+</ol>
+<div class="callout"><b>最初の1点が生じる仕組み</b><br>内部の右端のビットが反転した手に、輪の中央へ印が伝わるよう接続しました。これは実験者が与えた接続です。外部入力を切った後にも働きますが、接続方法を自力で獲得したという結果ではありません。</div>
+</section>
+<section><span class="label">03　主試験</span>
+<h2>学習量と、増幅を維持できた件数</h2>
+<p>各条件で同じ4,096系列を使いました。完全静止は全条件で開始ゼロです。比較では、時点0と1で出力がゼロだったものから、2手目以降に初めて印が出た件数と、そのうち全点を維持した件数を数えました。</p>
+<table><thead><tr><th>条件</th><th>実演<br>回数</th><th>完全静止<br>から開始</th><th>出力が<br>連続ゼロ</th><th>遅れて<br>開始</th><th>全点を<br>維持</th></tr></thead><tbody>@@TABLE@@</tbody></table>
+<p class="note">維持の条件は257〜512手目の256時点すべてで257点が点灯することです。遅れて開始した延べ1,808件は全件で少なくとも129点まで広がりました。A〜Fは一部の実演と回路を共用します。独立標本の推計ではありません。</p>
+<h3>Fの4,096件を追うと</h3>
+<p>待たずに手放すと2,137件は1手目にすぐ反応しました。残りの1,959件のうち、76件は内部も固定され、1,883件では内部に動きが残りました。この1,883件から363件が遅れて開始し、319件が維持に成功しました。内部が動いていても、接続先に変化が届かなければ印は生まれません。</p>
+</section>
+<section><span class="label">04　追加実験</span><h2>最初の1点と、その後の維持を分ける</h2>
+<h3>最後の内部変化だけを遮断する</h3>
+<p>Fで遅れて開始した363件のうち、<strong>328件（90.4%）</strong>では内部が固定点に入る瞬間に最初の印が生じました。次の状態が固定点になるときだけ接続を遮断すると、同じ363件で開始は35件、維持は31件に減りました。この追試では内部が次の1周で変わるかを計算して遮断を決めました。</p>
+<h3>最初の印は同じまま、密集した場所の規則を変える</h3>
+<p>Fの363件は規則254と126の2種類でした。違いは左右と自分の3点すべてに印があるとき、中央の印を残すかどうかです。ここだけ全例で「残す」にそろえると363件が維持に成功し、「消す」にそろえると0件になりました。最初に印が出る時刻は全例で同一でした。</p>
+<p class="note">この比較は元の結果を見てから実施しました。すでに遅れて開始した363件に限定した結果です。</p>
+</section>
+<section><span class="label">05　検算と限界</span><h2>完全静止から動かない理由</h2>
+<p>内部と出力をまとめた状態を S、毎回同じ更新をする関数を T とします。<span class="chip">T(S) = S</span> なら、何度更新しても入力が同じなので結果も同じです。よって完全静止の0件は、有限時間だけ観察した偶然には依存しません。</p>
+<details open><summary>増幅できる規則は残っていたか</summary><p>条件Fで固定後に外から1点を置く対照では、4,096件中3,528件が128手目まで毎回2点ずつ増え、256手目まで全点を維持しました。前回のYadaの印の判定と全系列で一致しました。内部から輪への接続を外すと、初期の輪が空の全24,576件で開始ゼロでした。</p></details>
+<details><summary>ほかの接続や振動する方策ではどうか</summary><p>伝えるビットを0〜7番で入れ替えると、Fで遅れて始まる数は152〜363件に変わりました。順番や接続の選び方に依存します。別の対照で前回のYadaの累積得点で選んだ方策を使うと、空の輪で読み方が周期的に変わるものが延べ3,689件ありました。印は全件でゼロのままでした。空の入力に対する出力が0の規則では、読む側を変えるだけでは起動しません。</p></details>
+<details><summary>ゼロからいきなり増える規則はあるか</summary><p>左右と自分の3点で決める全256規則を調べると、空の輪が固定されるのは128規則でした。残る128規則は最初の1手でいきなり全点に印が付きます。64規則はそのまま、64規則は全点とゼロを交互に繰り返します。これらの初期状態は固定点ではありません。別に9点の輪で全131,072組を調べたところ、固定点3,400組の離脱はゼロでした。</p></details>
+<details><summary>何を検証できたか</summary><p>増幅は記号に付いた印の数です。物理的エネルギー、音量、意識の発生は測っていません。9区分を実験向けに解釈し、④の入力、準備中の回路、内部の切り替わりを印にする結合を与えました。外部刺激なしとは、④以降に新しい入力、報酬、時刻、乱数が渡らないことです。最初の学習履歴は残ります。更新式の異なる確率過程や現実の系への一般化はできません。</p></details>
+</section>
+<footer>NAVRAS　/　2026.12.28　　Python 3.12で実行。ビット演算と配列更新で主集計を照合。詳しい設定と全系列の記録は再現用ZIPに収録しています。</footer>
+</main>
+<script>
+const records=@@DATA@@;
+const el=id=>document.getElementById(id),slide=el('timeSlider');let key='1923';
+const notes={'1923':'系列1923　規則254。隣り合う3点がすべて印付きなら中央の印を残します。','259':'系列259　規則126。隣り合う3点がすべて印付きなら中央の印を消します。','fixed':'系列1923　内部が固定されるまで待ち、空の輪で開始しました。','cut':'系列1923　内部から輪への接続を外しました。'};
+function show(t){
+ t=Math.max(0,Math.min(512,+t));slide.value=t;
+ const [bits,count,pulse]=records[key][t];
+ el('time').textContent=t;el('count').textContent=count;el('fill').style.width=(100*count/257)+'%';
+ el('bits').innerHTML=bits.split('').map((v,i)=>'<i class="'+(v==='1'?'on ':'')+(i===7&&pulse?'edge':'')+'">'+v+'</i>').join('');
+ el('bits').setAttribute('aria-label',bits);
+ el('source').textContent=notes[key];
+ el('event').textContent=key==='fixed'?'内部も輪も固定されています。何手進めても変化はありません。':
+ key==='cut'?(t<4?'内部は変化しても、輪へ伝わる経路がありません。':'内部が固定されました。輪は空のままです。'):
+ pulse?'右端が0から1に変わり、内部が固定されると同時に最初の印が付きました。':
+ t<4?'輪は空です。内部の右端はまだ変わっていません。':
+ key==='259'?'内部は固定済みです。輪の3点が埋まると中央の印が消え、全点を維持できません。':
+ count===257?'全257点に広がり、内部も輪も固定されています。':'内部は固定済みです。輪の中の規則だけで1手に2点ずつ増えます。';
+ el('prev').disabled=t===0;el('next').disabled=t===512;
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{key=b.dataset.k;show(slide.value)});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+slide.oninput=()=>show(slide.value);el('prev').onclick=()=>show(+slide.value-1);el('next').onclick=()=>show(+slide.value+1);show(4);el('demo').hidden=false;
+</script></body></html>
