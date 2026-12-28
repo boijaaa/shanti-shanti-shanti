@@ -173,6 +173,14 @@ become pioneer(depth + 1, bottom, aloud);   // 次の層の自分に「なれ」
 
 [A〜Fの比較](experiments/yada/) · [条件別の結果](experiments/yada/Gamaya-GAM-Yada/results/summary.csv) · [再現手順](experiments/yada/#run)
 
+## 追試　助けられた側も、次の相手に教えられるか
+
+[Yada-Renewal](experiments/yada/Yada-Renewal/) では、隣の印が増えるように、各地点が自分の送り方を見直します。ある地点の変更を一度だけ取り消すと、4手後に同じ地点で必要だった変更も消える例がありました。
+
+[Yada-Relay](experiments/yada/Yada-Relay/) では、最初の送り手を切り離しました。元の輪では、次の相手が印を読む規則をすでに持っていました。そこで、一人ずつ別の規則を持ち、助けてもらった前後の変化から学べるようにしました。16例を使う条件で、最初の受け手が能力を取得した3,015系列のうち、**2,580系列で次の相手も同じ操作を取得しました。** 受け手の規則を消し、最後の完成形だけを返させると0系列でした。
+
+[先の6実験の再分析](experiments/yada/Yada-6-Analysis/) · [自省と利他の結果](experiments/yada/Yada-Renewal/results/summary.csv) · [能力の継承の結果](experiments/yada/Yada-Relay/results/summary.csv)
+
 ## 3　言えないこと
 
 Rustの性質と、ここで決めた規則は別です。待たせると潰れること、待つと止まること、火は一人にしか渡せず、灯りは何人にでも貸せることは、Rustそのものの性質です。体が8であること、傷つく割合、灯りの強さ、体の分け方は、この実験で決めた規則で、層の数や魂の数字はそこから出ています。

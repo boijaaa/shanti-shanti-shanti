@@ -22,4 +22,10 @@
 /Yada-Phi/results/plans.csv
 /Yada-Phi/results/scan.csv
 /Yada-Phi/results/scan_rules.csv
+/Yada-6-Analysis/results/layout_replay.csv
+/Yada-Relay/results/models.csv
+/Yada-Relay/results/sources.csv
+/Yada-Relay/results/trees.csv
+/Yada-Renewal/results/learning.csv
+/Yada-Renewal/results/steps.csv
 __pycache__/
