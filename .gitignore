@@ -3,3 +3,5 @@
 !/descent/*.rs
 /ascent/*
 !/ascent/*.rs
+/cycle/*
+!/cycle/*.rs
