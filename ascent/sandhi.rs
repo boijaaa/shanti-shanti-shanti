@@ -10,6 +10,8 @@
 //! 好きな語で:  ./sandhi तमसस् मा ज्योतिस् गमय
 //! 祈りを何語でもつなぐ:  ./sandhi deep 5000000000
 //! 止めるまでつなぐ:      ./sandhi deep
+//! 持ち方を変えてつなぐ:  ./sandhi wait 70000   (前の語を待たせる)
+//!                        ./sandhi keep         (つないだ文を全部抱える。メモリの上限を決めて動かすこと)
 //!
 //! 入れてあるのは、よく出る決まりだけ。例外(両数の語尾など)や、語の中の連声は扱わない。
 //! 最後の ः は स् として受け取る(पुनः のように、もとが र् の語は पुनर् と書いて渡す)。
@@ -507,11 +509,45 @@ fn deep(bottom: Option<u64>) {
     println!("{}", if arrived == foretold { "予想と同じ" } else { "予想と違う" });
 }
 
+/// 前の語を待たせたまま、次の語へ行く。先が全部終わってから、自分の音を数えて帰る。
+/// walk と同じ決まりでつなぐので、数は同じになる。深いと、待っている語でメモリが埋まって潰れる。
+fn wait(depth: u64, bottom: u64, words: &[Vec<Sound>], mut held: Vec<Sound>) -> u128 {
+    if depth == bottom {
+        return held.len() as u128;
+    }
+    let mut next = words[(depth % words.len() as u64) as usize].clone();
+    touch(&mut held, &mut next);
+    let ahead = wait(depth + 1, bottom, words, next);
+    ahead + held.len() as u128
+}
+
+/// つなぎ終わった語も手放さずに、全部抱えて行く。メモリが尽きるまで続ける。
+fn keep(words: &[Vec<Sound>]) {
+    let mut line = vec![words[0].clone()];
+    loop {
+        let mut next = words[line.len() % words.len()].clone();
+        touch(line.last_mut().unwrap(), &mut next);
+        line.push(next);
+        if line.len() % 1_000_000 == 0 {
+            println!("  抱えている語 {}", line.len());
+        }
+    }
+}
+
 fn main() {
     let given: Vec<String> = env::args().skip(1).collect();
     if given.first().map_or(false, |a| a == "deep") {
         deep(given.get(1).map(|n| n.parse().ok().filter(|&n| n > 0).expect("層の数は、1以上の整数で")));
         return;
+    }
+    let prayer: Vec<Vec<Sound>> = PRAYER.split(' ').map(hear).collect();
+    if given.first().map_or(false, |a| a == "wait") {
+        let bottom: u64 = given.get(1).and_then(|n| n.parse().ok()).filter(|&n| n > 0).expect("層の数を、1以上の整数で");
+        println!("{bottom}層に着いた  音の数 {}", wait(1, bottom, &prayer, prayer[0].clone()));
+        return;
+    }
+    if given.first().map_or(false, |a| a == "keep") {
+        keep(&prayer);
     }
     if !given.is_empty() {
         convert(&given.iter().map(|w| w.as_str()).collect::<Vec<_>>());
