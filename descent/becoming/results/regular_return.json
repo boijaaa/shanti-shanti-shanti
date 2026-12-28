@@ -1,0 +1,12 @@
+{
+  "label": "regular_return",
+  "mode": "return",
+  "variant": "wide",
+  "logic": "masks",
+  "requested": 20000,
+  "stack_limit_kib": 8192,
+  "exit_code": 0,
+  "wall_seconds": 0.003401,
+  "cpu_seconds": 0.003271,
+  "peak_rss_kib": 10624
+}

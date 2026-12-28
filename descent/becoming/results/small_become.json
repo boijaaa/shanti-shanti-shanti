@@ -1,0 +1,12 @@
+{
+  "label": "small_become",
+  "mode": "become",
+  "variant": "wide",
+  "logic": "masks",
+  "requested": 1000,
+  "stack_limit_kib": 256,
+  "exit_code": 0,
+  "wall_seconds": 0.002877,
+  "cpu_seconds": 0.002682,
+  "peak_rss_kib": 10624
+}

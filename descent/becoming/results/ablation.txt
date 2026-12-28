@@ -1,0 +1,26 @@
+steps from handoff: 1000000
+which first difference 2 different steps 875172
+circuit first difference 2 different steps 997927
+input first difference 2 different steps 937369
+output first difference 3 different steps 498736
+action first difference 5 different steps 549827
+digit first difference 1 different steps 779688
+next first difference 1 different steps 875173
+different actions when circuit and input coincide: 0
+step,saved_which,saved_circuit,saved_input,saved_output,saved_action,saved_digit,saved_next,removed_which,removed_circuit,removed_input,removed_output,removed_action,removed_digit,removed_next
+1,3,54,14,1,1,1,5,3,54,14,1,1,0,4
+2,5,446,9,1,1,1,7,4,10,3,1,1,0,5
+3,7,329,8,0,1,0,4,5,446,9,1,1,3,1
+4,4,10,3,1,1,0,5,1,169,12,0,1,6,4
+5,5,447,10,1,0,4,5,4,11,4,1,2,0,6
+6,5,448,11,0,1,2,2,6,170,7,0,1,3,4
+7,2,135,13,1,1,4,5,4,12,5,1,1,5,2
+8,5,449,12,1,1,0,4,2,135,13,1,1,7,0
+9,4,11,4,1,2,0,6,0,315,12,1,2,7,1
+10,6,170,7,0,1,4,5,1,170,13,1,1,3,5
+11,5,450,13,1,1,1,7,5,447,10,1,0,7,0
+12,7,330,9,0,1,1,3,0,316,13,1,1,1,2
+13,3,55,15,1,0,6,5,2,136,14,0,1,1,6
+14,5,451,14,1,0,6,7,6,171,8,0,1,7,2
+15,7,331,10,1,1,6,4,2,137,15,1,0,1,7
+16,4,12,5,1,1,4,1,7,329,8,0,1,1,5

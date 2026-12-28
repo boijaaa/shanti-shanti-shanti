@@ -1,0 +1,12 @@
+{
+  "label": "gates",
+  "mode": "become",
+  "variant": "wide",
+  "logic": "gates",
+  "requested": 5000000000,
+  "stack_limit_kib": 256,
+  "exit_code": 0,
+  "wall_seconds": 98.789373,
+  "cpu_seconds": 98.727362,
+  "peak_rss_kib": 10752
+}

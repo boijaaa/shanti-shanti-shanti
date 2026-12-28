@@ -1,0 +1,9 @@
+mode=become wide=true gates=false limit=1000 state_bytes=72 table_bytes=2880 visit_bytes=61440
+type,layers,stack_distance,none,gate1,gate2,ones,order_code,peak_sample_distance,seconds
+mark,0,0,0,0,0,0,0,0,0.000025
+mark,1,0,1,0,0,0,0,0,0.000027
+mark,100,0,58,25,17,52,12546603696572655075,0,0.000029
+mark,1000,0,423,468,109,500,17805073650084655555,0,0.000043
+final,1000,2,423,468,109,500,17805073650084655555,0,0.000043
+visits,0,1
+state,2,660605,830542,531971,671152,610682,811343,520452,659641

@@ -1,0 +1,12 @@
+{
+  "label": "small_loop",
+  "mode": "loop",
+  "variant": "wide",
+  "logic": "masks",
+  "requested": 1000,
+  "stack_limit_kib": 256,
+  "exit_code": 0,
+  "wall_seconds": 0.003125,
+  "cpu_seconds": 0.003004,
+  "peak_rss_kib": 10624
+}

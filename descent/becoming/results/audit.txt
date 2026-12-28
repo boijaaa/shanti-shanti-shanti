@@ -1,0 +1,9 @@
+base preperiod/period: 15 61440
+wide vs direct gates: same state, counts, 7680 visit counts, and 56 checkpoints
+max position bound and wrap threshold: 76805000006727 527765581332480
+half steps recovered from 8 positions: 2500000000 uses per position: [312499995, 312499848, 312500293, 312500211, 312499686, 312500121, 312499844, 312500002]
+end steps recovered from 8 positions: 5000000000 uses per position: [624999771, 625000079, 625000339, 625000240, 624999664, 624999932, 624999875, 625000100]
+Python reference and short controls passed
+wide action counts, none / first / second: [1250000183, 2999999800, 750000017]
+minimum/maximum visits: 651041 651043
+65-byte restart matched all nine fields

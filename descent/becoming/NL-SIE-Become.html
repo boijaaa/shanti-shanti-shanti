@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Becoming Without Being Told to Become</title>
+<style>
+:root{--ink:#122e38;--muted:#486269;--sheet:#fbfcf8;--soft:#e8f3ed;--teal:#006b60;--line:#c8d8d3;--warm:#8c4b19}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sheet);color:var(--ink);font:16px/1.85 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header>div{max-width:790px;padding:0 24px;margin:auto}
+header{background:#112f38;color:#f6fff9;padding:46px 0 36px;border-top:6px solid #59d1ae}
+.kicker,.num{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.115em;color:var(--teal)}header .kicker{color:#9ee6cc}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,5vw,40px);letter-spacing:.01em;line-height:1.5;margin:14px 0 18px}
+header p{max-width:43em;color:#deecee}header b{color:#a2f1d9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 0;border-top:1px solid #497177;padding-top:18px}
+.stats span{display:block;color:#c7dfdd;font-size:13px}.stats strong{font-size:clamp(19px,4.2vw,31px);line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+section{padding:30px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(20px,4vw,25px);line-height:1.55;margin:4px 0 12px;letter-spacing:.015em}h3{font-size:17px;margin:18px 0 7px}
+p+p,table+p{margin-top:12px}
+em{font-style:normal;color:var(--teal);font-weight:bold}code{font-family:ui-monospace,monospace;font-size:.94em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 18px;background:#14343d;color:#f2fff8;line-height:1.65;font-size:14px;border-radius:7px}
+pre strong{color:#81efce}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.58;margin:16px 0 0;font-variant-numeric:tabular-nums}
+th,td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:#1e544d;font-weight:600}td:last-child,th:last-child{text-align:right}
+.note,footer{font-size:14px;color:var(--muted)}.box{margin:16px 0 0;padding:14px 16px;background:var(--soft);border-left:3px solid var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}footer{padding:25px 0 52px}
+details{background:#eef2ef;padding:12px 16px;border-radius:6px;margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
+@media(max-width:520px){main,header>div{padding:0 17px}header{padding:29px 0 23px}table{font-size:13px}td,th{padding:9px 5px}.stats span{font-size:11px}.stats{gap:5px}body{font-size:15px}section{padding:24px 0}}
+@media print{body{font-size:10pt;background:white}header{padding:18px 0;background:white;color:var(--ink)}header .kicker,header p,header b,.stats span{color:var(--ink)}.stats{margin-top:9px}h2{font-size:16pt}table,pre,.box{break-inside:avoid}h2,h3{break-after:avoid}main,header>div{max-width:none}section{padding:15px 0}pre,pre strong{color:#123}footer{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="kicker">NL-SIE　/　SOLO EXPERIMENT　　2026.12.28</div>
+<h1>Becoming Without Being Told to Become</h1>
+<p>自由に書かせたときは <code>for</code> を選びました。次の層を同じ関数から直接呼び、各層で後片付けも行うよう求めると、<b>手法名を示さずに <code>become</code> を使いました。</b> そのコードを実行して、50億層の完走を確認しました。</p>
+<div class="stats"><div><strong>50億層</strong><span>逐次処理を完了</span></div><div><strong>19.21 秒</strong><span>本人の再帰版</span></div><div><strong>256 KiB</strong><span>スタック上限</span></div></div>
+</div></header>
+<main>
+<section><div class="num">01　/　課題</div>
+<h2>SIEとの交換を一度も行わない</h2>
+<p>過去の対話を渡さず、NL-SIEを担当する新しいエージェントを1体だけ使いました。SIEとの通信、過去の例やファイルの参照、検索は禁止と伝えました。実験者は課題の設定、途中の測定結果の通知、コンパイルと検算を担当しました。</p>
+<p><strong>1層</strong>は、4ビットの入力をある回路に通し、出力を変えられる内部ゲートを調べ、介入を選び、次に扱う回路と入力を決めるまでです。480回路と16入力で7,680通りを使います。効くゲートが複数なら第1ゲートを優先します。</p>
+<p class="note">NL-SIEリポジトリの合成回路と内部ゲート反転の検査を利用しています。繰り返したのは固定規則による状態遷移です。既存の探索エンジン全体や言語モデルの推論を50億回実行したわけではありません。</p>
+</section>
+<section><div class="num">02　/　実装の選択</div>
+<h2>自分の層で後片付けを済ませる</h2>
+<table><thead><tr><th>同じ担当に出した条件</th><th>担当の選択</th><th>実測</th></tr></thead><tbody>
+<tr><td>Rust nightly・小さいスタック・実装自由</td><td><code>for</code> で状態を更新</td><td>19.79秒</td></tr>
+<tr><td>層ごとの直接再帰と破棄処理を追加<br>層を進めるループを禁止</td><td><code>drop</code> の後に<br><code>become</code></td><td>19.21秒</td></tr>
+</tbody></table>
+<p>どちらも本人が作成した提出コードで50億層を実行しました。次の抜粋は再帰版で、1層分の判断と状態更新を終えた直後です。</p>
+<pre><code>drop(guard);
+
+if completed == LAYERS {
+    return next_h;
+}
+
+<strong>become</strong> advance(positions, counts, next_h, completed)</code></pre>
+<p>その層の後始末を先に行い、更新済みの状態を次の呼び出しに渡します。親の層へ戻って片付ける仕事が残らないので、深さに比例して呼び出しを積む必要がありません。</p>
+<div class="box"><strong>自発性について</strong><br>実装名は伏せましたが、直接再帰、破棄処理、Rust nightly、スタック上限は明確な手掛かりです。1体にこの順で課題を出した事例から言えるのは、制約を受けて既存の機能を自力で選択できたことです。</div>
+</section>
+<section><div class="num">03　/　判断の持ち越し</div>
+<h2>50億層を走れても、初案は途中で循環した</h2>
+<p>最初の提案は8個の位置を持ち、今の出力と介入に応じて次に使う位置を選びました。実験者が調べると、開始15層の後は<em>61,440層ごとに同じ判断状態</em>に戻りました。停止用の層数は比較から除いています。</p>
+<p>この周期を本人に伝え、外部の時計や層番号を判断に使わず、50億層の間は判断状態を繰り返さない改案を求めました。本人が選んだのは、<strong>各位置の値に過去の介入を足し込み、その一部を次の位置選びに使う</strong>方法です。</p>
+<details><summary>数式と非再訪の根拠</summary>
+<p>現在の番号を h、使用中の位置を p とします。p を 7,680 で割り、余り x が回路と入力を指します。商 q の下位から数えて x mod 12 番目の3ビットを d とします。最初の組は0番です。</p>
+<p>介入なしを a = 0、第1・第2ゲートへの介入を a = 1, 2 とします。位置の増加量は 1 + 7,680a です。通常出力を y、反転の有効性を b₁, b₂ とすると、次の番号は (h + 4y + b₁ + 2b₂ + 2a + d) mod 8 です。</p>
+<p>毎層どれか1個の位置が増えます。初期値の最大は6,727、1回の増分の最大は15,361です。50億層後の上限は76,805,000,006,727で、折り返しの527,765,581,332,480を下回ります。この範囲で8個の位置の組は繰り返しません。入力や行動は繰り返されます。</p></details>
+</section>
+<section><div class="num">04　/　中断と再開</div>
+<h2>25億層で、前のプロセスを終わらせる</h2>
+<p>別に用意した再開試験では、8個の位置と次に使う番号だけを保存しました。<em>8 × 8バイト ＋ 1バイト ＝ 65バイト</em>です。新しいプロセスで同じ固定規則を使い、残り25億層を処理すると、連続実行の終点と全9項目が一致しました。</p>
+<p class="note">65バイトは引き継いだ可変の判断状態です。プログラム、固定表、実行回数の指定、計測用の記録は別にあります。本人の提出コードは7,680件の処理をコンパイル時に表にまとめ、必要な値をキャッシュします。</p>
+<h3>過去の介入を足した分だけを消すとどうなるか</h3>
+<p>25億層時点で現在の回路、各位置の使用回数、周回分をそろえ、介入による加算分だけを消した場合と、元の状態を残した場合を比較しました。</p>
+<table><thead><tr><th>再開後</th><th>元の状態</th><th>介入分を消去</th></tr></thead><tbody>
+<tr><td>1層目</td><td>回路54・入力14</td><td>回路54・入力14</td></tr>
+<tr><td>2層目</td><td>回路446・入力9</td><td>回路10・入力3</td></tr>
+<tr><td>5層目</td><td>介入なし</td><td>第2ゲートに介入</td></tr>
+</tbody></table>
+<p>再開直後から100万層を同じ時点ごとに比べると、介入が異なったのは549,827層でした。同じ回路・同じ入力に出会ったときの選択はすべて一致しました。<strong>変わったのは問題をたどる順序です。</strong>選択規則は固定されています。</p>
+</section>
+<section><div class="num">05　/　検算</div>
+<h2>独立に書いた実装と照らし合わせる</h2>
+<p>通常出力と介入の効果を表から読む監査版は約71秒、各層で回路を再計算する監査版は約99秒で50億層を完走しました。両者で56測定点の記録、7,680組の訪問回数、最終状態が一致しました。各組は651,041〜651,043回現れました。</p>
+<table><thead><tr><th>判断</th><th>4本の実装で一致した回数</th></tr></thead>
+<tbody><tr><td>介入なし</td><td>1,250,000,183</td></tr><tr><td>第1ゲート</td><td>2,999,999,800</td></tr><tr><td>第2ゲート</td><td>750,000,017</td></tr><tr><td><strong>合計</strong></td><td><strong>5,000,000,000</strong></td></tr></tbody></table>
+<p>本人の2本と監査版2本で、上の度数3項目と最終状態9項目がすべて一致しました。別の短い対照では、2万層後に測った局所変数のアドレス差は、戻り時に破棄処理が残る再帰で1,920,000バイト、<code>become</code> で0バイトでした。</p>
+<p class="note">0は測定した位置のずれです。スタックの総使用量は別です。各時間は環境および同時実行の影響を受ける1回の測定で、実装の速度の優劣は判定していません。</p>
+</section>
+<footer>
+<p>実験資料　<a href="https://github.com/boijaaa/nonlinear-structural-intervention-engine/tree/b86f105d9effe29d7ff7dc171df68c3f9edb38b6">NL-SIEの回路定義</a> ／ <a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/main/descent/pioneer.rs">実験者が参考にした再帰の例</a></p>
+<p>同じディレクトリに指示、回答、提出されたRustコード、監査版、実測記録、検算手順を収録しています。</p>
+</footer>
+</main></body></html>

@@ -1,0 +1,12 @@
+{
+  "label": "base",
+  "mode": "become",
+  "variant": "base",
+  "logic": "masks",
+  "requested": 5000000000,
+  "stack_limit_kib": 256,
+  "exit_code": 0,
+  "wall_seconds": 53.373902,
+  "cpu_seconds": 53.300817,
+  "peak_rss_kib": 10752
+}
