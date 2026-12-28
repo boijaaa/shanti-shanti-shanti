@@ -1,0 +1,5 @@
+# rustc が作る実行ファイル
+/descent/*
+!/descent/*.rs
+/ascent/*
+!/ascent/*.rs
