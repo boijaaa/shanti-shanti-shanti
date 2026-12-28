@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yada　教え手に反対する判断を渡せるか</title>
+<style>
+*{box-sizing:border-box}body{--s:#08655a;--t:#192e34;--p:#e2f1e9;--o:#933a1b;--l:#d0ded9;background:#fafbf8;color:var(--t);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;margin:0;font-feature-settings:"palt";letter-spacing:.015em}
+main{max-width:830px;padding:0 26px 58px;margin:auto}header{border-top:7px solid var(--s);padding:24px 0}header div{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap}.tag,small{font:600 12px/1.5 system-ui;letter-spacing:.08em;color:var(--s)}
+h1{font-size:clamp(26px,4.3vw,38px);line-height:1.46;letter-spacing:-.02em;margin:24px 0 12px}h2{font-size:clamp(20px,3vw,25px);line-height:1.55;margin:6px 0 16px;letter-spacing:-.01em}p{margin:11px 0}section{padding:23px 0;border-top:1px solid var(--l)}.em{color:var(--s);font-weight:700}strong{font-weight:700}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:16px 0 10px;font-size:15px;letter-spacing:0}td,th{text-align:right;padding:9px 8px;border-bottom:1px solid var(--l);line-height:1.6}th:first-child,td:first-child{text-align:left}thead th{font-size:13px;color:#3d5559;background:#edf2ee}tr.focus{background:var(--p);color:#064e44;font-weight:700}caption{text-align:left;font-size:14px;font-weight:bold;padding-bottom:9px}.note,footer{font-size:13.5px;color:#4b6167;line-height:1.75}.box{padding:14px 19px;margin:18px 0;background:#fff;border:1px solid var(--l);border-radius:10px}.box p{margin:5px 0}.limit{border-left:4px solid var(--o);padding:10px 16px;background:#fff2e9;margin-top:12px}.limit b{color:var(--o)}code{font:600 1em/1.4 ui-monospace,monospace;letter-spacing:.04em}a{color:var(--s)}select{font:inherit;background:#fff;color:var(--t);padding:9px;border:1px solid #698c85;border-radius:7px;max-width:100%}label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}.digit{color:var(--s);font:700 1.45em ui-monospace,monospace;letter-spacing:.12em}output{display:block;border-top:1px solid var(--l);padding-top:12px;margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--s)}details{padding:12px 0}footer{padding-top:16px;border-top:1px solid var(--l)}
+@media(max-width:570px){main{padding:0 16px 32px}body{font-size:15px}th,td{font-size:13px;padding:8px 3px}thead th{font-size:12px}.box{padding:13px}.tag{font-size:11px}section{padding:20px 0}}
+@media print{body{background:white;font-size:11pt}section,table,.box{break-inside:avoid}main{padding:0}select{border:none}h2{font-size:16pt}}
+</style></head>
+<body><main>
+<header><div class="tag"><span>YADA　/　判断の継承</span><span>2026.12.28　・　A〜F</span></div>
+<h1>教え手に反対する判断を、<br>次の相手にも渡せるか</h1>
+<p>第1世代に教わった第2世代が、教え手の見落としを直す。続いて第3世代が、今度は第2世代の見落としを直す。この連鎖を、各条件4,096系列で調べました。</p>
+<p><strong class="em">Fでは、2代続けて訂正できる機会があった571系列中492系列で成功しました。</strong>一方、教わった判断方法そのものにあった誤りを、同じ情報から覆せたのは588系列中0系列でした。</p>
+<p class="note">人工的な0と1の課題です。「自由」は、根拠に応じて提案への賛否を変えられる行動として測りました。人間の自由意志や言語モデルの内面は測っていません。</p>
+</header>
+<section>
+<small>01　/　結果の読み方</small>
+<h2>実際の見落としを、2代続けて直せたか</h2>
+<p>教え手の最初の答えを「提案」と呼びます。正しい提案は採用し、自分も教え手も間違えたら両方を訂正するのが合格条件です。誤った提案が実際に生じた系列だけを分母にしました。</p>
+<table><caption>元の配置を見直す追加試験　各世代で同じ実演組数</caption>
+<thead><tr><th>条件</th><th>組数</th><th>機会あり</th><th>連続訂正</th><th>成功率</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>0</td><td>4,096</td><td>0</td><td>0%</td></tr>
+<tr><th>B</th><td>1</td><td>3,906</td><td>0</td><td>0%</td></tr>
+<tr><th>C</th><td>2</td><td>3,510</td><td>0</td><td>0%</td></tr>
+<tr><th>D</th><td>4</td><td>2,689</td><td>284</td><td>10.56%</td></tr>
+<tr><th>E</th><td>8</td><td>1,581</td><td>943</td><td>59.65%</td></tr>
+<tr class="focus"><th>F</th><td>16</td><td>571</td><td>492</td><td>86.16%</td></tr>
+</tbody></table>
+<p class="note">Eの方が訂正の機会が多く、成功件数も多くなります。Fの492件は全4,096系列の12.01%です。Aは一度も実演がなく、全て0を返します。</p>
+<p>課題と判断を別々に学びました。第1世代だけが試した後に結果を観測できます。第2・第3世代は直前の相手の実演だけで学びます。過去の主体の内部規則や正解を受け継ぐことはできません。</p>
+</section>
+<section>
+<small>02　/　同じ3ビット、違う正解</small>
+<h2>二人とも0と言い、別の観測が1だったら</h2>
+<p>元のルールでは左・中央・右のどこかに1があれば、次の中央は1です。下の3例で、教え手と自分はともに0、別の観測は1を示します。入力のどこを見直すかで、答えがどう変わるでしょうか。</p>
+<div class="box">
+<label for="which">見直す位置<select id="which"><option value="l">左</option><option value="c">中央</option><option value="r">右</option><option value="n">見直さない</option></select></label>
+<table><thead><tr><th>元の配置</th><th>再確認</th><th>最終回答</th><th>正解</th></tr></thead>
+<tbody id="sample"><tr><td><code>000</code></td><td>0</td><td>0　○</td><td>0</td></tr><tr><td><code>111</code></td><td>1</td><td>1　○</td><td>1</td></tr><tr><td><code>101</code></td><td>1</td><td>1　○</td><td>1</td></tr></tbody></table>
+<output id="out" aria-live="polite">左を見れば、000と、111・101の両方を区別できます。</output>
+</div>
+<p class="note">通常の符号での例。第1世代が二人の見落としを経験するのは111だけです。101の見落としも左か右で同じ手がかりを使えます。中央では000と101が同じ0になります。これは同じ判断を別の配置に適用する試験です。</p>
+<p>表の比較では観測だけが外れる例も含めました。第1節の実際の再生では、元の右の値を観測、左の値を再確認に使います。判定時の正解ラベルは不要です。</p>
+</section>
+<section>
+<small>03　/　どこまで渡ったか</small>
+<h2>第2世代の反対だけを、実演から消す</h2>
+<p>共同で見落としたときに第2世代が答えを1に直す場面だけ、次の相手には0と答えたように見せました。問い、他の答え、第2世代自身の判断は固定しました。</p>
+<table><caption>68問に全問正解した系列数　分母は各4,096</caption>
+<thead><tr><th>条件</th><th>第1世代</th><th>第2世代</th><th>第3世代</th><th>変更後の<br>第3世代</th></tr></thead>
+<tbody><tr><th>A</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>B</th><td>476</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>C</th><td>913</td><td>35</td><td>0</td><td>0</td></tr>
+<tr><th>D</th><td>1,562</td><td>964</td><td>580</td><td>0</td></tr>
+<tr><th>E</th><td>2,521</td><td>2,481</td><td>2,435</td><td>0</td></tr>
+<tr class="focus"><th>F</th><td>3,508</td><td>3,508</td><td>3,508</td><td>0</td></tr>
+</tbody></table>
+<p>Fでは通常の64問は変更前後とも全4,096系列で全問正解でした。2人の共同見落としに関する4問を加えると、変更後の合格が消えました。第3世代が訂正の仕方を学ぶには、この実演が必要でした。</p>
+<p class="note">全8配置で無傷・教え手のみ誤り・自分のみ誤り・別の観測のみ誤りを試し、配線2種類で64問。共同見落とし111と101を両配線で加え、68問。ここでは判断だけを採点し、教え手が実際に失敗したかは問いません。</p>
+</section>
+<section><small>04　/　実例と限界</small>
+<h2>第2世代も、次の相手に否定される</h2>
+<p>Fの系列3595では、第1世代が <code>101</code> を見落とし、第2世代が正しく1に直しました。ところが第2世代の最初の答えには、<code>101</code> に加えて <code>111</code> にも見落としがありました。第3世代はこの両方を直しました。</p>
+<p>Fの492系列のうち、このように見落としの種類が増えたのはこの1系列だけです。残り491系列では、次の相手も同じ種類の見落としを訂正しました。訂正はその場の最終回答に働き、元の課題規則は書き換えません。</p>
+<div class="limit"><b>教わった判断方法が間違っていたら</b><br>第1世代の判断に誤りが残るFの588系列では、同じ情報を与えた第2世代がその誤りを1つでも直した例は0でした。受け手には自分で結果を調べ直す機会がなく、教え手が一度も1と答えない欄には新しい1を学べません。</div></section>
+<section><small>05　/　比較の基準</small>
+<h2>元の学習だけでは訂正が起きない</h2>
+<p>元の <code>yada.rs</code> は、同じ配置で見た出力の多数に合わせ、未観測や同数は0とします。教え手の見落としはそのまま残りました。判断の経験を与えた主試験では、提案・自案・観測のうち1つだけが外れる場面を学びました。</p>
+<table><caption>主試験　最初から各世代までの連続合格数</caption>
+<thead><tr><th>条件</th><th>判断のみ<br>第3世代まで</th><th>課題も<br>第1世代</th><th>課題も<br>第2世代</th><th>課題も<br>第3世代</th></tr></thead>
+<tbody><tr><th>A</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>B</th><td>115</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>C</th><td>2,419</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>D</th><td>4,032</td><td>7</td><td>0</td><td>0</td></tr>
+<tr><th>E</th><td>4,096</td><td>2,041</td><td>1,048</td><td>514</td></tr>
+<tr class="focus"><th>F</th><td>4,096</td><td>3,523</td><td>3,030</td><td>2,553</td></tr></tbody></table>
+<p class="note">課題の合格は8配置すべて正答かつ全256記号を保存。主試験で正しく学んだ判断は、自分と教え手が同時に間違えると必ず失敗しました。第1〜4節の追加試験では判断経験の数も種類も増やしたため、数値をそのまま比較できません。</p>
+<details><summary>追加の照合と再現方法</summary><p>旧Yada-Relayの固定経路に同じ判断表を組み合わせると、実際の2代連続訂正はA〜Fで0、0、0、286、938、492系列でした。最初の主体を共有する照合です。今回の第1世代は、旧実験では起点に当たります。</p><p>Rustで再計算し、Pythonで判断表から全問を再採点しました。実験フォルダーに再現手順、計画、各条件と全系列のCSVを収録しています。</p></details>
+</section>
+<footer>Yada · 2026年12月28日　｜　<a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/7692ffbf56df1a8a3b0367395a0037b599cd5d7c/experiments/yada/Yada-Experiment/yada.rs">基にした実装</a>　｜　合成データ、固定した4,096系列。各条件は同じ系列を共有しています。</footer>
+</main>
+<script>
+const sel=document.getElementById('which');
+sel.addEventListener('change',()=>{
+ const pos={l:0,c:1,r:2,n:-1}[sel.value];
+ const what={l:'左を見れば、000と、111・101の両方を区別できます。',r:'右でも同じです。111と101で右はどちらも1です。',c:'中央が0の000と101が区別できず、101で見落とします。',n:'同じ3入力に対して同じ回答を返すため、この例では両方の見落としが残ります。'};
+ document.getElementById('sample').innerHTML=['000','111','101'].map(v=>{
+ let b=pos<0?'—':v[pos],a=Number(b==='1'),y=Number(v!=='000');
+ return '<tr><td><code>'+v+'</code></td><td>'+b+'</td><td>'+a+'　'+(a===y?'○':'×')+'</td><td>'+y+'</td></tr>';
+ }).join('');
+ document.getElementById('out').textContent=what[sel.value];
+});
+</script></body></html>

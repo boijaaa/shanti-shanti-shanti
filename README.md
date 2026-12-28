@@ -179,6 +179,14 @@ fn sandhi(_left: Who, _right: Who) -> Who {
 
 切れ目のずらし方、選ぶ基準、一世代に8案という数は、ここで決めた規則です。印の規則は256通りしかないので、新しい種類の操作を作り出せるかは、この実験では分かりません。
 
+### 追試　今の採点法は、自分を交代させるか
+
+[Cycle-Criterion](experiments/cycle/Cycle-Criterion/) では、今の採点法を続けた場合と、別の採点法に任せた場合を比べました。交代を決めるのは、今の採点法です。
+
+手本16枚で全256通りの採点表を試すと、2世代先を見た4,096系列のうち459系列が交代を選びました。そのうち434系列では、**新しい採点法が第3世代で元の得点を下げる案を選びました。** 2世代後に元の採点法へ戻すと、この434系列は得点の改善を保てました。同点の表を選ぶ順番によっても結果は変わります。
+
+[採点表の比較](experiments/cycle/Cycle-Criterion/results/self_summary.csv) · [最初と最後の規則](experiments/cycle/Cycle-Criterion/results/transitions.csv) · [到達できる規則の検算](experiments/cycle/Cycle-Criterion/results/reach.csv)
+
 ## 追試　もう一度、同じところへ戻れるか
 
 [二つの追試と再現手順](experiments/return/)をまとめました。いったん動かなくなったところを少し動かし、どこへ戻るかを調べました。
@@ -211,6 +219,12 @@ fn sandhi(_left: Who, _right: Who) -> Who {
 [Yada-Relay](experiments/yada/Yada-Relay/) では、最初の送り手を切り離しました。元の輪では、次の相手が印を読む規則をすでに持っていました。そこで、一人ずつ別の規則を持ち、助けてもらった前後の変化から学べるようにしました。16例を使う条件で、最初の受け手が能力を取得した3,015系列のうち、**2,580系列で次の相手も同じ操作を取得しました。** 受け手の規則を消し、最後の完成形だけを返させると0系列でした。
 
 [先の6実験の再分析](experiments/yada/Yada-6-Analysis/) · [自省と利他の結果](experiments/yada/Yada-Renewal/results/summary.csv) · [能力の継承の結果](experiments/yada/Yada-Relay/results/summary.csv)
+
+## 追試　教え手の見落としを直す判断も渡せるか
+
+[Yada-Dissent](experiments/yada/Yada-Dissent/) では、教え手と自分が同じところを見落としたとき、元の配置を見直す方法を学ばせました。手本16組で、2代続けて訂正する機会があった571系列のうち、**492系列で両方の世代が訂正に成功しました。** 一方、判断方法そのものに誤りが残った588系列では、次の世代が同じ情報でその誤りを直した例はありませんでした。
+
+[世代ごとの比較](experiments/yada/Yada-Dissent/results/matched.csv) · [判断の実演を変えた試験](experiments/yada/Yada-Dissent/recheck.md) · [3行の観測と輪全体の違い](experiments/yada/Yada-Dissent/probe/)
 
 ## 4　言えないこと
 

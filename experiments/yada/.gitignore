@@ -29,3 +29,8 @@
 /Yada-Renewal/results/learning.csv
 /Yada-Renewal/results/steps.csv
 __pycache__/
+/Yada-Dissent/inputs/relay.csv
+/Yada-Dissent/results/intervention.csv
+/Yada-Dissent/results/lineage.csv
+/Yada-Dissent/results/probes.csv
+/Yada-Dissent/results/recheck.csv

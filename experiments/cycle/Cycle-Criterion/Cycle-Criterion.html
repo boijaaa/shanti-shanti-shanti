@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cycle　今の採点法は、自分を交代させるか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#fbfcfa;font:16px/1.83 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;--ink:#163945;--green:#006856;--wash:#e1f2eb;--grey:#50666e;--line:#d2dfdf;--warn:#8b3919}
+main{max-width:810px;margin:auto;padding:0 24px 42px}header{border-top:7px solid var(--green);padding:23px 0 16px}header div{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.over,small{color:var(--green);font:650 12px/1.6 system-ui;letter-spacing:.1em}
+h1{font-size:clamp(26px,4.4vw,39px);line-height:1.42;letter-spacing:-.025em;margin:23px 0 16px;color:var(--ink)}h2{font-size:clamp(20px,3.25vw,26px);line-height:1.52;margin:4px 0 16px}h3{font-size:17px;margin:21px 0 5px}p{margin:9px 0 14px}section{padding:24px 0;border-top:1px solid var(--line)}b,strong,a{color:var(--green)}.note,footer{color:var(--grey);font-size:13.5px;line-height:1.75}table{width:100%;margin:13px 0;border-collapse:collapse;font-size:15px;line-height:1.58;font-variant-numeric:tabular-nums}tr{border-bottom:1px solid var(--line)}td,th{padding:9px 8px;text-align:right}th:first-child{text-align:left}thead th{font-size:13px;background:#ecf2f2}caption{padding-bottom:9px;text-align:left;font-weight:650;font-size:14px}.sel{background:var(--wash);font-weight:700;color:#085743}.demo{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}select{display:block;background:white;padding:10px 8px;border:1px solid #87a9a2;border-radius:7px;color:var(--ink);font:inherit;width:100%;margin-top:6px}label{display:block;font-size:15px;font-weight:600}output{display:block;min-height:4.1em;line-height:1.65}.warn{background:#fff2e7;padding:12px 16px;border-left:4px solid #ac501f;margin:15px 0}.warn b{color:var(--warn)}.num,code{font-family:ui-monospace,monospace;font-weight:600}summary{cursor:pointer;color:var(--green);font-weight:650}footer{border-top:1px solid var(--line);padding-top:20px}.n{display:block;font-size:clamp(26px,4.5vw,36px);line-height:1.45;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}.duo{display:grid;gap:14px;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);padding:14px 0;margin:16px 0}.duo div+div{border-left:1px solid var(--line);padding-left:14px}.duo div{font-size:14px}
+@media(max-width:550px){main{padding:0 15px 30px}body{font-size:15px}.demo{padding:13px}td,th{padding:8px 4px;font-size:13px}thead th{font-size:12px}.over{font-size:11px}section{padding:18px 0}.duo div{font-size:13px}select{font-size:16px}output{min-height:5em}}
+@media print{body{background:#fff;font-size:11pt}h2{font-size:16pt}h1{font-size:24pt}section,table,.demo{break-inside:avoid}main{padding:0}}
+</style></head>
+<body><main>
+<header><div class="over"><span>CYCLE　/　評価基準の交代</span><span>2026.12.28</span></div>
+<h1>今の採点法は、<br>自分を交代させるか</h1>
+<p>最初は、輪の中の「1」の累積数だけで規則を選びます。別の採点法に任せた未来を、今の採点法で比べました。交代するには、今の自分を続けた場合より高得点になる必要があります。</p>
+<div class="duo"><div><span class="n">459 / 4,096</span>2世代先を見て採点法を変更</div><div><span class="n">434 / 459</span>変更後に旧得点が下がる案を採用</div></div>
+<p class="note">手本16枚のF条件。全256通りの採点表から選び、新しい表を引き継ぐ場合。最高点が複数なら現行表を優先し、交代が決まった場合は表番号の小さいものを選びます。</p></header>
+<section><small>01　/　同じ出発点からの比較</small>
+<h2>2世代先で一致し、次の世代で判断が分かれる</h2>
+<p>系列5では、今のまま進んだ2世代後の旧得点は98,687点。新しい採点法に任せれば106,826点です。そこで、中央の1を数える表204は、3つ連続した1を数える表128に交代しました。</p>
+<div class="demo"><label for="choice">どの採点法で次の規則を選ぶか<select id="choice">
+<option value="two">2世代先で選び、引き継ぐ</option>
+<option value="reset">2世代後に元の採点法へ戻す</option>
+<option value="four">4世代先で選び、引き継ぐ</option>
+<option value="old">最初の採点法で固定する</option>
+</select></label>
+<table><caption>F・系列5　元の採点法で比較</caption><thead><tr><th>世代</th><th>更新規則</th><th>使った表</th><th>旧得点</th></tr></thead>
+<tbody id="steps"><tr><th>出発</th><td>126</td><td>—</td><td>17,492</td></tr><tr><th>1</th><td>110</td><td>128</td><td>57,181</td></tr><tr><th>2</th><td>182</td><td>128</td><td>106,826</td></tr><tr class="sel"><th>3</th><td>238</td><td>128</td><td>98,944</td></tr><tr><th>20</th><td>238</td><td>128</td><td>98,944</td></tr></tbody></table>
+<output id="why" aria-live="polite">第3世代で規則238へ。新しい表では4,477点上がりますが、元の表では7,882点下がります。</output></div>
+<p>この例では2世代後に旧表へ戻すと、規則182を維持できます。4世代先まで比較した場合も別の表142が規則182を選び続けます。</p>
+<table><caption>第3世代の選択　どちらを高く評価するか</caption><thead><tr><th>候補</th><th>元の表204</th><th>表128</th><th>表142</th></tr></thead><tbody>
+<tr><th>182を維持</th><td><b>106,826</b></td><td>93,957</td><td><b>102,713</b></td></tr>
+<tr><th>238へ変更</th><td>98,944</td><td><b>98,434</b></td><td>98,943</td></tr>
+</tbody></table>
+<div class="warn"><b>同点の扱いで結果は変わります。</b> 434系列で、2世代後に同じ最高点を取る採点表が22通りありました。一つずつ20世代使い続けると、14通りでは最終的な旧得点が元の固定条件と同じになり、8通りでは改善が残りました。</div></section>
+<section><small>02　/　A〜F 全条件</small><h2>何世代先を見ると、採点法を変えるか</h2>
+<table id="change"><caption>採点表が一度以上交代した系列数　各4,096系列</caption>
+<thead><tr><th>条件</th><th>手本</th><th>1世代先</th><th>2世代先</th><th>4世代先</th><th>20世代先</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>B</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>C</th><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>D</th><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>E</th><td>8</td><td>0</td><td>3</td><td>3</td><td>3</td></tr>
+<tr class="sel"><th>F</th><td>16</td><td>0</td><td>459</td><td>440</td><td>440</td></tr>
+</tbody></table>
+<p>1世代先は元の採点法が既にその場の最高点を選ぶため、交代による上積みがありません。試せる変更を採点表の1欄だけに制限すると、何世代先を見ても全水準で交代は0件でした。2欄まで許すと、Fの2世代先で459件になりました。</p>
+<h3>採点法を変えた後に残ったもの</h3>
+<table id="outcome"><caption>Fの最終結果　元の固定条件と比較</caption><thead><tr><th>方法</th><th>旧得点<br>改善</th><th>完全<br>増幅</th><th>全8配置<br>正答</th></tr></thead><tbody>
+<tr><th>元の表を固定</th><td>—</td><td>3,652</td><td>3,524</td></tr>
+<tr><th>2世代先・継承</th><td>0</td><td>3,652</td><td>3,524</td></tr>
+<tr><th>2世代先・戻す</th><td>434</td><td>3,652</td><td>3,524</td></tr>
+<tr class="sel"><th>4世代先・継承</th><td>440</td><td>3,658</td><td>3,524</td></tr>
+<tr><th>4世代先・戻す</th><td>440</td><td>3,658</td><td>3,524</td></tr>
+</tbody></table>
+<p>2世代先で交代した459系列は、新表を保持すると全て最終規則が元の固定条件と一致しました。4世代先では440系列で改善し、そのうち6系列が新たに完全増幅を達成しました。ただし6系列とも <code>101</code> を見落とします。4世代ごとに表を戻しても同じ成績でした。</p></section>
+<section><small>03　/　観測できない違い</small><h2>採点表を256通り試しても残る盲点</h2>
+<p>規則222と254は、中央の1点から始めると512手の全位置で同じ出力を返します。どの配置に点を与えても、観測される配置の回数が同じなので、両者は全採点表で同点です。違いが出るのは <code>101</code> を実際に入力したときです。</p>
+<table><thead><tr><th>規則</th><th>011</th><th>110</th><th>101</th><th>旧得点</th></tr></thead>
+<tbody><tr><th>222</th><td>1</td><td>1</td><td>0</td><td>115,328</td></tr><tr><th>254</th><td>1</td><td>1</td><td>1</td><td>115,328</td></tr></tbody></table>
+<h3>別試験で、観測しなかった配置を補う</h3>
+<p>同じ数の印を含む他の2配置で答えが一致すれば、残りの配置にも同じ答えを仮定しました。元の選抜で規則126から222に移ったFの127系列が対象です。全127系列で元の手本には <code>101 → 1</code> が5〜19回ありました。101が現れないのは、規則222で中央1点から始めた自己履歴です。</p>
+<p><b>38系列</b>では254が候補に出て、同点時にこの推定を使うと254に移りました。単純に同点なら最後の候補を採る方法も、全く同じ38系列を修正しました。</p>
+<p><b>89系列</b>では元の候補生成で20世代以内に到達できる全経路を調べても、254は現れません。推定を得点より優先すると、101を直す代わりに100を見落とす規則238へ移り、完全増幅を失いました。</p>
+<p class="note">補完は実験者が追加した仮定です。規則222が正解となる別の環境なら、同じ補完は誤りを増やします。</p></section>
+<section><small>04　/　この実験で分かる範囲</small><h2>交代を認める手続きは固定した</h2>
+<p>自分の今の採点法が、後で自分と違う判断をする後任を承認できました。候補の作り方、予測する長さ、今の採点法で交代を認める手続きはあらかじめ与えました。交代は各系列で最大1回でした。</p>
+<details><summary>実験条件と検算</summary>
+<p>元の実装と同じ257点の輪を使用。各世代に自分の32手の出力を左右に1〜4か所ずらして8案を作り、親を含めて比較します。各案の512手を観測し、全20世代進めます。Aは手本なしの対照で4,096件とも同一状態です。各実験は同じ系列を再利用します。</p>
+<p>更新規則と採点表はそれぞれ8ビット。規則は次の点灯を決め、表は点を加える配置を決めます。試せる表の範囲と将来の比較期間により内部の計算量は異なります。原版の再実行、到達経路の全探索、別実装による検算を行い、独立した作業場所で再生成した13件のCSVの一致を確認しました。</p></details></section>
+<footer>Cycle　/　2026.12.28　　<a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/3bee6fbe2c8d80866639341934305337ca731239/cycle/neo_smith.rs">元の実装</a><br>合成データを使った探索的な実験です。人の意識や自由意志は測定していません。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const data={
+two:[[126,110,182,238,238],[0,128,128,128,128],'第3世代で規則238へ。新しい表では4,477点上がりますが、元の表では7,882点下がります。'],
+reset:[[126,110,182,182,182],[0,128,128,204,204],'2世代後に表204に戻ると、規則182を維持します。最終得点は固定条件より7,882点高くなります。'],
+four:[[126,110,182,182,182],[0,142,142,142,142],'4世代先まで比較すると、規則182の維持を高く評価する表142が選ばれます。'],
+old:[[126,62,220,238,238],[0,204,204,204,204],'元の表204で最も高い点数の候補を毎回選びます。第3世代には、2世代先を見て表128に交代した場合と同じ規則に着きます。']};
+const score={126:17492,110:57181,182:106826,238:98944,62:72084,220:98687};
+function draw(){const [path,judge,why]=data[el('choice').value];
+el('steps').innerHTML=path.map((r,i)=>'<tr'+(i===3?' class="sel"':'')+'><th>'+['出発',1,2,3,20][i]+'</th><td>'+r+'</td><td>'+(judge[i]||'—')+'</td><td>'+score[r].toLocaleString('ja-JP')+'</td></tr>').join('');el('why').textContent=why;}
+el('choice').addEventListener('change',draw);draw();
+</script></body></html>
