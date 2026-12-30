@@ -1,0 +1,15 @@
+baseline,neighborhoods,signatures,plans,total
+global,1,2,7474229,8454272
+global,2,4,182782,8454272
+global,3,8,185008,8454272
+global,4,16,441520,8454272
+global,5,32,161173,8454272
+global,6,64,8012,8454272
+global,7,128,1540,8454272
+global,8,256,8,8454272
+local,1,2,7,196
+local,4,16,60,196
+local,5,32,49,196
+local,6,64,38,196
+local,7,128,34,196
+local,8,256,8,196

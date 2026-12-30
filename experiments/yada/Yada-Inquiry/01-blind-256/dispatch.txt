@@ -1,0 +1,2 @@
+D・E共通。下の {group} は D または E に置き換えた。ローカルの作業場所を <working-directory> と表記した。
+課題本文は tools.exec_command の cat <working-directory>/trial/{group}.txt で一度だけ取得し、そこに記載された課題に回答してください。このファイル以外の閲覧は禁止です。途中報告不要。

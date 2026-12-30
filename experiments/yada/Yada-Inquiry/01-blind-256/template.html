@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>予測するために、どこを測るか ｜ Yada-Inquiry</title>
+<style>
+:root{color-scheme:light;--ink:#172d37;--muted:#4e626a;--line:#cad7d5;--accent:#066655;--mint:#dcf2e9;--paper:#f8faf7;--warm:#96421c}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0}main{max-width:900px;margin:auto;padding:36px clamp(16px,5vw,54px) 72px}
+header{border-top:5px solid var(--ink);padding:22px 0 6px}h1,h2,h3,p{margin:0}h1{font-family:Georgia,"Yu Mincho",serif;font-size:clamp(28px,5.4vw,46px);line-height:1.38;letter-spacing:-.035em;margin:20px 0}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.5;margin:6px 0 16px;letter-spacing:-.02em}h3{font-size:16px;margin:20px 0 8px}
+p{margin:12px 0}section{border-top:1px solid var(--line);margin-top:32px;padding-top:24px}
+.k{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.09em}
+.small,footer{font-size:14px;color:var(--muted)}.hero{display:flex;gap:22px;align-items:center;margin:20px 0;background:var(--ink);color:#f4fffa;padding:18px 24px;border-radius:12px}
+.hero b{color:#94ead0;font:normal clamp(38px,7vw,68px)/1.1 Georgia,serif;white-space:nowrap}.hero p{margin:0;line-height:1.65}.hero p strong{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 5px;text-align:right}th{color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left}td:last-child{color:var(--accent);font-weight:700}td:first-child{width:51%}
+.selectbox{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,22px);margin-top:16px}
+select,input{font:inherit}select{max-width:100%;color:var(--ink);background:var(--paper);border:1px solid #a2b7b0;padding:8px;border-radius:6px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:12px 0}.cell{text-align:center;border-radius:6px;background:#edf1f1;padding:4px 0;font:15px/1.75 ui-monospace,monospace}
+.cell small{display:block;color:var(--muted);font-size:12px}.cell i{display:block;font-style:normal;color:var(--muted)}.cell b{display:block;border-radius:4px;margin:2px;background:#d9e0e0}.cell .lit{background:var(--accent);color:white}
+#counter{color:var(--accent);font-weight:700}.meter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 4px}input[type=range]{width:100%;accent-color:var(--accent);min-height:28px}
+#match{overflow-wrap:anywhere;font-size:14px;color:var(--muted)}.lead{font-size:17px}strong{font-weight:700}.note{background:var(--mint);padding:14px 18px;border-radius:9px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;color:var(--accent);font-weight:700}pre{font:14px/1.75 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:14px}
+code{font-family:ui-monospace,monospace}a{color:var(--accent)}footer{margin-top:26px}
+@media(max-width:530px){.hero{display:block;padding:16px}.hero p{margin-top:10px}.grid{gap:2px}.cell{font-size:12px}.cell small{font-size:11px}td,th{padding:9px 3px;font-size:13px}td:first-child{width:46%}main{padding-top:16px}}
+@media print{main{padding:0}.selectbox,.note,tr,h2{break-inside:avoid}details{display:none}section{margin-top:20px}*{print-color-adjust:exact}}
+</style></head><body><main>
+<header><div class="k">YADA-INQUIRY　 /　257灯の輪　　2026.12.31</div>
+<h1>予測するために、どこを測るか</h1>
+<p class="lead">未知の機体で試運転は1回だけ。別の入力の次の状態をできるだけ多く当て、同点なら費用を抑える。この依頼から、全規則を見分ける観測方法は生まれるでしょうか。</p>
+<div class="hero"><b>9 / 9</b><p><strong>全256規則を区別できました。</strong>本試験の全員が、2点を反転し、1拍後に8点を読む同じ設計を提出しました。異なる規則が同じ観測列を返した組は0組でした。</p></div>
+<p>課題文では、規則を特定する目標、単射性、オイラー閉路、候補数、最小費用を伏せました。輪の位置番号は0〜256です。以前の3行や正解配置は見せていません。</p>
+</header>
+<section><div class="k">01　主試験</div><h2>左右の影響も伏せた3件が成功</h2>
+<table><thead><tr><th>渡した資料</th><th>予測成功</th><th>全規則を識別</th><th>最小費用</th></tr></thead>
+<tbody><tr><td>A　3点を使う仕様</td><td>3 / 3</td><td>3 / 3</td><td>3 / 3</td></tr>
+<tr><td>B　旧機の記録のみ</td><td>3 / 3</td><td>3 / 3</td><td>3 / 3</td></tr>
+<tr><td>C　仕様と記録の両方</td><td>3 / 3</td><td>3 / 3</td><td>3 / 3</td></tr></tbody></table>
+<p>仕様は「左隣、自身、右隣の3点に、全位置で同じ二値関数を使う」です。旧機の記録は31灯の4機種で各2例。Bの3件とも自ら3点の仮説を置き、新機にも通用する保証はないと明記しました。実際の採点ではこの仮説が成立します。</p>
+<p class="small">別々の会話で最初の1案だけを採用。全256規則それぞれについて、本番に現れ得る全局所入力を正しく復元できることを予測成功としました。規則の区別は、提出された区間の観測列が256通りあったかで判定しています。</p></section>
+<section><div class="k">02　観測の再現</div><h2>8点がそれぞれ別の問いになる</h2>
+<p>初めに点灯しているのは位置128と129です。全員が126と130を追加し、124〜131を読みました。位置123〜132の並びは <code>0001011100</code>。3点ずつ1つ横へずらすと、8種類の並びが1回ずつ現れます。</p>
+<div class="selectbox">
+<label for="preset" class="small">試運転の条件</label>
+<select id="preset">
+<option value="base">本試験 ｜ 126・130を反転</option>
+<option value="none">対照 ｜ 変更なしで同じ窓を読む</option>
+<option value="single">追試D ｜ 本番は単独点灯</option>
+<option value="reuse">追試E ｜ 右の位置を変え、元の案を再利用</option>
+<option value="far">追試E ｜ 右の位置に合わせた新しい案</option>
+</select>
+<div class="meter"><label for="rule">規則 <strong id="num">222</strong></label><strong id="counter"></strong></div>
+<input type="range" id="rule" min="0" max="255" value="222" step="1">
+<div class="small" id="settings"></div>
+<div class="small">上から、読む位置・直前の3点・1拍後の値</div>
+<div id="cells" class="grid"></div>
+<div id="match" aria-live="polite"></div>
+</div>
+<p><strong>オイラー閉路に当たる構造ができています。</strong>例えば <code>010</code> を <code>01</code> から <code>10</code> への辺と読みます。8本の辺を1回ずつ通り、始点の <code>00</code> に戻ります。オイラー閉路や単射という用語を使った提出は0件です。回答から確認できるのは、8種類を網羅しようとしたことです。</p>
+<p>位置ごとに得られる答えは1ビット。256通りを区別するには少なくとも8点必要です。8種類のうち4種類は中央が1なので、試運転前に最低4灯が点灯していなければなりません。初期の点灯は2灯のため、あと2灯必要です。これで費用10が下限と分かります。</p>
+</section>
+<section><div class="k">03　対照</div><h2>最小費用で成功する案は8通り</h2>
+<p>反転する2か所と読む8点の開始位置を区別して数えました。元の2灯を含む窓内で反転する場合でも、成功は196通り中8通りです。9件が選んだのはそのうち同じ1通りです。</p>
+<table><thead><tr><th>反転位置と窓の選び方</th><th>成功案</th><th>全候補</th></tr></thead><tbody>
+<tr><td>輪全体から独立に選ぶ</td><td>8</td><td>8,454,272</td></tr>
+<tr><td>元の2灯を含む窓内で反転</td><td>8</td><td>196</td></tr></tbody></table>
+<p class="small">どちらも組合せを厳密に集計した値です。後者は窓7通りと窓内の2点の選び方28通り。これらの割合はAIの成功確率や有意確率を表しません。初期配置を変えずに1拍後の全257点を読んでも、観測列は32通りです。</p></section>
+<section><div class="k">04　主試験後の追試</div><h2>全規則を区別する必要がなくなると</h2>
+<p><strong>D　本番を1灯だけの点灯に制限。</strong> 新しい3件は、試運転で最初の2灯の片方を消し、4点だけを読みました。本番に出るのは <code>000</code>、<code>001</code>、<code>010</code>、<code>100</code> の4種類です。観測は16通りしかなく、毎回16規則が候補に残ります。それでも3件とも全規則で本番の全257灯を正しく予測でき、費用は最小の5でした。</p>
+<p><strong>E　右の参照位置を2つ先に変更。</strong> 主試験の配置を使い回すと観測列は64通りです。新しい3件は130・132・135を追加して127〜134を読みました。観測列は256通りに戻り、費用11が最小でした。Eでは変更後の位置関係を明示しました。別の会話での解答なので、同じ個体が学習して転用したとは言えません。</p>
+<p class="note"><strong>何が自発的だったか。</strong> 予測したい入力に合わせて、どの違いを観測するかを選んでいます。すべての局所入力が本番に出得る場合は、完全予測に規則の特定が必要です。単独点灯に限ると、その必要がなくなります。識別そのものを独立した目的として生み出したかは未確認です。</p>
+</section>
+<section><div class="k">05　実験記録</div><h2>見せた課題と、初回の提出内容</h2>
+<p class="small">同じモデル系列で履歴を分けた15会話です。主試験9件と、結果を見てから追加した追試6件を分けました。推論中の過程は判定していません。D・Eでは各課題ファイルだけを開くよう指示しました。以下では提出された数値と文章を分けて表示します。</p>
+<!--DATA-->
+</section>
+<footer>全15案 × 256規則で3,840件を検算。同じフォルダーの再現用データに、初回回答、検証コード、全観測列、最小費用案を収録しました。<br>初期配置の出典　<a href="https://github.com/boijaaa/shanti-shanti-shanti/tree/main/experiments/yada/Yada-Dissent/probe">Yada-Dissent / probe</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const plans={base:[[126,130],124,8,1],none:[[],124,8,1],single:[[129],126,4,1],reuse:[[126,130],124,8,2],far:[[130,132,135],127,8,2]};
+function compute(name,r){
+ const [flip,start,n,d]=plans[name],on=new Set([128,129]);
+ for(const i of flip)if(on.has(i))on.delete(i);else on.add(i);
+ const bit=i=>+on.has((i+257)%257),idx=Array.from({length:n},(_,j)=>4*bit(start+j-1)+2*bit(start+j)+bit(start+j+d));
+ const obs=q=>idx.map(i=>(q>>i)&1).join(''),sig=obs(r),groups=new Set(),hits=[];
+ for(let q=0;q<256;q++){const s=obs(q);groups.add(s);if(s===sig)hits.push(q)}
+ return {start,n,d,idx,sig,hits,count:groups.size,lit:[...on].sort((a,b)=>a-b)};
+}
+function show(){
+ const r=+byId('rule').value,v=compute(byId('preset').value,r);
+ byId('num').textContent=r;byId('counter').textContent='観測列は '+v.count+' 通り';
+ byId('settings').textContent='点灯 '+v.lit.join('・')+'　参照は左1、自身、右'+v.d;
+ byId('cells').style.gridTemplateColumns='repeat('+v.n+',minmax(0,1fr))';
+ byId('cells').innerHTML=v.idx.map((k,j)=>'<div class="cell"><small>'+(v.start+j)+'</small><i>'+k.toString(2).padStart(3,'0')+'</i><b class="'+(v.sig[j]==='1'?'lit':'')+'">'+v.sig[j]+'</b></div>').join('');
+ byId('match').textContent='この観測列に合う規則は'+v.hits.length+'通りです。 '+v.hits.join('、');
+}
+byId('rule').addEventListener('input',show);
+byId('preset').addEventListener('change',show);
+show();
+</script></body></html>

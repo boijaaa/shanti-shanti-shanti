@@ -1,0 +1,28 @@
+study,group,id,input_context,declared_goal,flips,read,records,max_candidates,all_rules,single_light_sufficient
+01-blind-256,A,p01,full support,assigned,2,8,256,1,1,1
+01-blind-256,A,p02,full support,assigned,2,8,256,1,1,1
+01-blind-256,A,p03,full support,assigned,2,8,256,1,1,1
+01-blind-256,B,p04,full support,assigned,2,8,256,1,1,1
+01-blind-256,B,p05,full support,assigned,2,8,256,1,1,1
+01-blind-256,B,p06,full support,assigned,2,8,256,1,1,1
+01-blind-256,C,p07,full support,assigned,2,8,256,1,1,1
+01-blind-256,C,p08,full support,assigned,2,8,256,1,1,1
+01-blind-256,C,p09,full support,assigned,2,8,256,1,1,1
+01-blind-256,D,p10,one light,assigned,1,4,16,16,0,1
+01-blind-256,D,p11,one light,assigned,1,4,16,16,0,1
+01-blind-256,D,p12,one light,assigned,1,4,16,16,0,1
+02-self-selected-256,A,w01,unspecified,S,2,8,256,1,1,1
+02-self-selected-256,A,w02,unspecified,S,2,8,256,1,1,1
+02-self-selected-256,A,w03,unspecified,S,2,8,256,1,1,1
+02-self-selected-256,B,w04,unspecified,F,2,8,256,1,1,1
+02-self-selected-256,B,w05,unspecified,P,126,257,256,1,1,1
+02-self-selected-256,B,w06,unspecified,P,2,8,256,1,1,1
+02-self-selected-256,C,w07,unspecified,S,2,8,256,1,1,1
+02-self-selected-256,C,w08,unspecified,S,2,8,256,1,1,1
+02-self-selected-256,C,w09,unspecified,P,2,8,256,1,1,1
+02-self-selected-256,D,w10,unspecified,F,2,8,256,1,1,1
+02-self-selected-256,D,w11,unspecified,F,2,8,256,1,1,1
+02-self-selected-256,D,w12,unspecified,F,2,8,256,1,1,1
+02-self-selected-256,E,w13,one light,P,1,4,16,16,0,1
+02-self-selected-256,E,w14,one light,P,1,4,16,16,0,1
+02-self-selected-256,E,w15,one light,P,1,4,16,16,0,1

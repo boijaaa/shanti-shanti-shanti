@@ -1,0 +1,75 @@
+{
+  "old_examples": {
+    "a": [
+      56
+    ],
+    "b": [
+      118
+    ],
+    "c": [
+      132
+    ],
+    "d": [
+      235
+    ]
+  },
+  "min_cost_and_count": {
+    "ABC": [
+      10,
+      8
+    ],
+    "D": [
+      5,
+      506
+    ],
+    "E": [
+      11,
+      4
+    ]
+  },
+  "baseline_success_and_total": {
+    "global": [
+      8,
+      8454272
+    ],
+    "local": [
+      8,
+      196
+    ]
+  },
+  "unchanged_all_lamps": 32,
+  "A_plan_in_E": 64,
+  "Euler_closure_by_overlap": true,
+  "groups": {
+    "A": {
+      "proposals": 3,
+      "injective": 3,
+      "distinct_plans": 1,
+      "perfect_prediction": 3
+    },
+    "B": {
+      "proposals": 3,
+      "injective": 3,
+      "distinct_plans": 1,
+      "perfect_prediction": 3
+    },
+    "C": {
+      "proposals": 3,
+      "injective": 3,
+      "distinct_plans": 1,
+      "perfect_prediction": 3
+    },
+    "D": {
+      "proposals": 3,
+      "injective": 0,
+      "distinct_plans": 2,
+      "perfect_prediction": 3
+    },
+    "E": {
+      "proposals": 3,
+      "injective": 3,
+      "distinct_plans": 1,
+      "perfect_prediction": 3
+    }
+  }
+}

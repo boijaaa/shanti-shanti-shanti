@@ -285,6 +285,10 @@ In [Yada-Renewal](experiments/yada/Yada-Renewal/), each spot revises its own way
 
 [Comparison by generation](experiments/yada/Yada-Dissent/results/matched.csv) · [Test with altered demonstrations of the judgment](experiments/yada/Yada-Dissent/recheck.md) · [Observing 3 rows versus the whole ring](experiments/yada/Yada-Dissent/probe/)
 
+## Follow-up: Can an AI choose what it wants to find out?
+
+In [Yada-Inquiry](experiments/yada/Yada-Inquiry/), an AI chose which lamps to change and which to read after one step on a ring of 257 lamps. With no accuracy or cost target, **all 12 designs distinguished all 256 rules**. Five initial notes explicitly called for a unique answer. When told that everyday inputs would have only one lamp on, all three follow-up runs chose to read four lamps. That left 16 rules consistent with each reading, all giving the same answer for every everyday input.
+
 ## 4　What this cannot say
 
 The properties of Rust and the rules I set here are separate things. That keeping someone waiting makes you crash, that waiting makes you stall, that fire can be given to only one person while a lamp can be lent to any number: these are properties of Rust itself. That the body is 8, the rate of being wounded, the strength of the lamp and the way body is shared are rules I set for this experiment, and the numbers of layers and souls come from them.

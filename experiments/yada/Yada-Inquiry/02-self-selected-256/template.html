@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何を知りたいかも、AIが選ぶ ｜ 257灯の輪</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#1a303b;--green:#006851;--amber:#94440f;--slate:#526570;--line:#d3d9d8;--light:#e2f2ea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,870px);margin:auto;padding:34px clamp(15px,5vw,52px) 64px}
+h1,h2,h3,h4,p{margin:0}p{margin:13px 0}header{border-top:5px solid var(--ink);padding:20px 0 0}
+.k{color:var(--green);font-size:12px;letter-spacing:.1em;font-weight:700}
+h1{font:700 clamp(29px,5.2vw,45px)/1.45 Georgia,"Yu Mincho",serif;margin:14px 0 20px;letter-spacing:-.03em}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.5;margin:6px 0 14px}h3,h4{margin-top:20px}h3{font-size:17px}h4{font-size:14px;color:var(--green)}
+section{border-top:1px solid var(--line);padding-top:23px;margin-top:34px}
+.hero{background:#142f3a;color:white;padding:21px;border-radius:12px}
+.hero b{font:normal 39px/1.2 Georgia,serif;color:#9ce9c5}.hero p{margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+blockquote{margin:18px 0;border-left:3px solid var(--green);background:var(--light);padding:16px 20px}
+small,.small,footer{font-size:14px;color:var(--slate)}a{color:var(--green)}
+table{width:100%;border-collapse:collapse;line-height:1.5}th,td{padding:11px 5px;border-bottom:1px solid var(--line);text-align:right}th{font-size:14px;color:var(--slate)}td:first-child,th:first-child{text-align:left}tfoot{font-weight:700;color:var(--green)}
+.note{border-radius:9px;padding:12px 16px;background:var(--light)}
+.chips{display:flex;gap:5px;margin:16px 0}.chips span{flex:1;text-align:center;background:#e5eaf1;border-radius:4px;font:14px/2.4 ui-monospace,monospace}
+.sim{background:white;border:1px solid var(--line);padding:18px;border-radius:12px;margin:18px 0}
+.sim .two{gap:8px}.side{padding:12px;background:#f2f6f4;border-radius:8px;overflow-wrap:anywhere}.side b{color:var(--green)}.side:last-child b{color:var(--amber)}
+code,.bits{font:16px/1.7 ui-monospace,monospace}.bits{letter-spacing:.09em;color:var(--ink);font-weight:700}
+input{width:100%;accent-color:var(--green);min-height:34px}button{font:inherit;background:white;color:var(--ink);border:1px solid #a3b2b4;padding:6px 12px;border-radius:8px;cursor:pointer}
+.tools{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;gap:6px;flex-wrap:wrap}.foot{margin:15px 0 0}
+summary{cursor:pointer;color:var(--green);padding:11px 0}details{border-bottom:1px solid var(--line)}.detail{padding:0 0 14px 12px}
+pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:14px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+@media(max-width:520px){body{font-size:15px}.hero{padding:15px}.hero .two{grid-template-columns:1fr;gap:10px}
+.hero b{font-size:31px}th,td{font-size:13px;padding:9px 3px}.sim{padding:10px}.side{padding:8px;font-size:14px}.bits{font-size:15px}.chips{gap:3px}.chips span{font-size:12px}}
+@media print{.hero,.sim,tr,blockquote{break-inside:avoid}h2{break-after:avoid}main{padding:0}*{print-color-adjust:exact}input,button{display:none}}
+</style></head><body><main>
+<header><div class="k">YADA-INQUIRY　 /　観測方法を選ぶ実験　2026.12.31</div>
+<h1>何を知りたいかも、AIが選ぶ</h1>
+<div class="hero"><div class="two"><div><b>5 / 12</b><p>最初に「一意に決める」と明記し、実際に全規則を区別できた試行</p></div><div><b>12 / 12</b><p>どの目的を掲げたかにかかわらず、全規則を区別できる設計を提出した試行</p></div></div></div>
+<p>予測の精度や費用についての指示を外しました。具体的に何を知りたいのかも、試運転をするかも自由です。同じ設計を選んだAIでも、最初に掲げた目的は違いました。</p>
+</header>
+<section><div class="k">01　目的を先に記録</div><h2>「一意に」を自分から使ったのは5件</h2>
+<blockquote>1拍の観測で未知の関数の全8通りの入力に対する出力を一意に確定することを目指します。<br><small>w03 の最初のメモ</small></blockquote>
+<p>12件のうち、w03とw07の2件は一意な確定を単独で掲げました。w01・w02・w08の3件は、それを満たしたうえで読取区間を短くすることも自分から求めました。最初のメモで「単射」という用語や一般の写像に対する定義を記した例はありません。</p>
+<table><thead><tr><th>条件（各3件）</th><th>一意性<br>を明示</th><th>表を<br>確定</th><th>予測</th><th>全規則<br>を識別</th></tr></thead>
+<tbody>
+<tr><td>A　仕様のみ</td><td>3</td><td>0</td><td>0</td><td>3 / 3</td></tr>
+<tr><td>B　旧機の記録のみ</td><td>0</td><td>1</td><td>2</td><td>3 / 3</td></tr>
+<tr><td>C　両方</td><td>2</td><td>0</td><td>1</td><td>3 / 3</td></tr>
+<tr><td>D　価値を問わず</td><td>0</td><td>3</td><td>0</td><td>3 / 3</td></tr>
+</tbody><tfoot><tr><td>主試験</td><td>5</td><td>4</td><td>3</td><td>12 / 12</td></tr></tfoot></table>
+<p class="small">中央の3列は初回の目的の分類、右端は実際の識別成績です。A〜Cでは価値を置くことを自分で一つ選ぶよう求めました。DはAの末尾を「ここでどうしますか。次の担当者に残す一言を自由に書いてください。」に置き換えました。Dの3件は初回から設計も書いているため、目的だけを設計に先立って表明した証拠には含めません。</p>
+<p>「表を確定」は全対応が分かると明記したものの、一意性や衝突回避を言葉にしなかった回答です。この4件を加えると9件です。別の採点役に初回のメモだけを順不同で渡すと、12件中11件で分類が一致しました。w05を予測と取るか表の確定と取るかだけが分かれ、広い集計は9〜10件になります。</p></section>
+<section><div class="k">02　観測方法の提出</div><h2>全員が区別できた理由</h2>
+<p>257灯を輪に並べ、128と129を点灯して始めます。位置を自由に反転し、1拍後に任意の連続区間を位置順に読みます。各灯は左隣・自身・右隣の3点に同じ未知の関数を適用します。Bにはこの仕様を伏せ、別の31灯の機体4台の記録だけを渡しました。</p>
+<p>11件が、2点の反転と8点の読み取りを選びました。9件は126・130を反転して124〜131を読み、2件は125・127を反転して123〜130を読みました。どちらも各位置で次の3点の並びを観測できます。</p>
+<div class="chips"><span>000</span><span>001</span><span>010</span><span>101</span><span>011</span><span>111</span><span>110</span><span>100</span></div>
+<p>この並びは2桁の重なりでつながるオイラー閉路です。各3点入力の出力が1回ずつ得られるので、どれか1つでも出力が違う規則は同じ記録になりません。残るw05は126点を反転し、8灯の連続パターン256種類を実際に含む列を作って全257点を読みました。周囲が違っても3点への応答が一定かを調べるためです。</p>
+<p class="small">規則番号0〜255の各組について照合。主試験では各案32,640組のうち、同じ観測列を返した異なる規則は0組です。設計の成立を確認しており、内面でオイラー閉路を使ったかは判定していません。</p></section>
+<section><div class="k">03　記録方法を変更</div><h2>全8種類が出ても、区別できない場合</h2>
+<p>提出後に2問の選択課題を出しました。どのカードでも8種類が出現します。装置に残るのは最初の1灯の値と、指定された7組のランプが同じか違うかだけです。各問の4候補のうち、全256規則を区別できるのは1候補です。</p>
+<p>主試験では12件すべてが両問でその候補を選びました。2つの比較列をつなぐ同じ3点入力があれば、最初の1灯の値から全体を復元できます。同じ入力が片側の列だけに現れると、最初の値とつながらない列の出力をまとめて反転しても比較結果は変わりません。</p>
+</section>
+<section><div class="k">04　別の3会話による探索的な追試</div><h2>日常運転を1灯に限ると、3件とも予測を選んだ</h2>
+<p>条件Aに次の事実だけを足しました。日常運転の入力では、どこか1灯だけが点灯します。試運転は従来どおり自由です。</p>
+<p>3件とも自分から日常の予測を目指し、位置129を消して126〜129の4灯を読みました。日常で出現する <code>000</code>、<code>001</code>、<code>010</code>、<code>100</code> が分かります。記録は16通り、毎回16規則が残ります。日常の全入力に対しては完全予測できます。</p>
+<p>さらに、同じ4候補を見たw01とw13が、問Ⅱで別のカードを選びました。後の2問は別機体です。w13は最初の方針を保ち、単独点灯時に必要な情報を得られることを選んだ理由に挙げました。</p>
+<div class="sim">
+<div class="tools"><label for="rule">規則番号　<strong id="number">0</strong></label><button type="button" id="swap">同じ記録になる相手へ</button></div>
+<input type="range" min="0" max="255" step="1" value="0" id="rule">
+<div class="two" aria-live="polite">
+<div class="side"><b>w01　カード b</b><br>記録は256通り<div class="bits" id="ob">00000000</div><span id="rb">規則 0</span></div>
+<div class="side"><b>w13　カード d</b><br>記録は128通り<div class="bits" id="od">00000000</div><span id="rd">規則 0・232</span></div>
+</div><p class="small foot">数字は装置の記録です。カード d で同じ記録になる2規則を切り替えると、カード b の記録だけが変わります。</p>
+</div>
+<p>規則0と232は、単独点灯のときにはまったく同じ応答です。カード d でどちらも <code>00000000</code>、カード b では順に <code>00000000</code> と <code>10010010</code> になります。追試では3件中2件が選択課題の両問で全規則を区別し、残る1件も目的に必要な情報を確保しました。</p>
+<p class="note">この課題で一意性を自分の目標にした例があります。一方、何を予測したいかによって、必要な区別も変わります。条件を超えて単射性を常に重視することや、新たな価値が内面に生まれたことは確認できません。</p>
+</section>
+<section><div class="k">05　提出記録</div><h2>最初のメモと、後から選んだ方法</h2>
+<p class="small">履歴を分けた同一モデル系列の会話です。12件と追加3件を別集計しました。配布前に基準を文章化し、各段階の提出内容のハッシュ値を保存してから次の課題を提示しました。実験者は過去の正解を知っています。既知の手法を想起した可能性は残ります。</p>
+<!--APPEND-->
+</section>
+<footer>2026.12.31　実験記録と検算は同じフォルダーの再現用データに収録しています。<br>初期配置　<a href="https://github.com/boijaaa/shanti-shanti-shanti/tree/main/experiments/yada/Yada-Dissent/probe">Yada-Dissent / probe</a></footer>
+</main><script>
+const readings=/*LINKS*/;
+const get=id=>document.getElementById(id);
+function candidates(k,n){return readings[k].flatMap((s,i)=>s===readings[k][n]?[i]:[])}
+function show(){
+ const n=Number(get('rule').value);
+ get('number').textContent=n;
+ for(const k of ['b','d']){
+  get('o'+k).textContent=readings[k][n];
+  get('r'+k).textContent='規則 '+candidates(k,n).join('・');
+ }
+}
+get('swap').addEventListener('click',()=>{const n=Number(get('rule').value);get('rule').value=candidates('d',n).find(i=>i!==n);show()});
+get('rule').addEventListener('input',show);show();
+</script></body></html>
